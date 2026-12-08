@@ -15,7 +15,7 @@ class UsuarioAdmin(UserAdmin):
 
     fieldsets = (
         (None, {"fields": ["email"]}),
-        (("Personal info"), {"fields": ("nome", "data_nascimento", "saldo", "profissao", "renda_mensal",)}),
+        (("Personal info"), {"fields": ("nome", "data_nascimento", "saldo", "profissao", "renda_mensal", "foto",)}),
         (
             ("Permissions"),
             {

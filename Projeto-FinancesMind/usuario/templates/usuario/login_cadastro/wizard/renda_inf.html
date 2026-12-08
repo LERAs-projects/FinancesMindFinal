@@ -1,0 +1,43 @@
+{% extends "usuario/base_login.html" %}
+{% load static %}
+    
+{% block title %}Perfil{% endblock title %}
+
+{% block extralink %}
+    <link rel="stylesheet" href="{% static 'usuario/css/login_signin.css' %}">
+{% endblock extralink %}
+
+{% block content %}
+    <div class="content">
+        <div class="container">
+            <form id="formRenda" method="post">
+                {% csrf_token %}
+                {{ wizard.management_form }}
+                <fieldset>
+                    <legend><h1 class="title">Informações de renda</h1></legend>
+                    <div>
+                        <label for="{{ form.profissao.id_for_label }}">Qual sua profissão?</label>
+                        <input type="text" name="perguntasRenda-profissao" id="{{ form.profissao.id_for_label }}" value="{{ form.profissao.value|default_if_none:'' }}">
+                    </div>
+
+                    <div>
+                        <label for="{{ form.renda_mensal.id_for_label }}">Qual sua renda mensal?</label>
+                        <input type="number" name="perguntasRenda-renda_mensal" id="{{ form.renda_mensal.id_for_label }}" value="{{ form.renda_mensal.value|default_if_none:'' }}">
+                    </div>
+
+                    {% if wizard.steps.prev %}
+                        <button type="submit" name="wizard_goto_step" value="{{ wizard.steps.prev }}" formnovalidate>Voltar</button>
+                    {% endif %}
+                    <button type="submit">
+                        {% if wizard.steps.current == wizard.steps.last %}Concluir{% else %}Próximo{% endif %}
+                    </button>
+                </fieldset>
+            </form>
+        </div>
+    </div>  
+{% endblock content %}
+
+{% block scripts %}
+    <script src="{% static 'usuario/js/form-validacao.js' %}" defer>
+    </script>
+{% endblock scripts %}

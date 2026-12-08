@@ -1,17 +1,20 @@
 from django.urls import path, include
+from .forms import UsuarioFormCadastro, SaldoForm, InformacoesForm
 from .views import *
 
 app_name = 'usuario'
 
+FORMS_SIGNIN = [
+    ("signin", UsuarioFormCadastro),
+    ("perguntasSaldo", SaldoForm),
+    ("perguntasRenda", InformacoesForm),
+]
+
 urlpatterns = [
     # LOGIN / SIGNIN
-    path('entrar/', login, name='login'),
+    path('entrar/', login_account, name='login'),
     path('redefinir-senha/', resetPassword, name='resetPassword'),
-    path('se-cadastrar/', signin, name='signin'),
-    path('se-cadastrar/emocoes1/', perguntasEmocoes1, name='perguntasEmocoes1'),
-    path('se-cadastrar/emocoes2/', perguntasEmocoes2, name='perguntasEmocoes2'),
-    path('se-cadastrar/saldo/', perguntasSaldo, name='perguntasSaldo'),
-    path('se-cadastrar/renda/', perguntasRenda, name='perguntasRenda'),
+    path('se-cadastrar/', CadastroWizard.as_view(FORMS_SIGNIN), name='signin'),
     path('sair/', logout, name='logout'),
 
     # PERFIL

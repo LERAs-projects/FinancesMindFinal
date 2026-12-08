@@ -38,18 +38,4 @@ class Migration(migrations.Migration):
                 'abstract': False,
             },
         ),
-        migrations.CreateModel(
-            name='Transferencia',
-            fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('data', models.DateField()),
-                ('descricao', models.TextField(blank=True)),
-                ('emocao', models.CharField(choices=[('feliz', 'Feliz'), ('triste', 'Triste'), ('ansioso', 'Ansioso'), ('estressado', 'Estressado'), ('paz', 'Paz')])),
-                ('conta_origem', models.CharField(choices=[('corrente', 'Conta-Corrente'), ('poupanca', 'Conta Poupança'), ('salario', 'Conta Salário'), ('digital', 'Conta Digital'), ('empresarial', 'Conta PJ / Empresarial'), ('conjunta', 'Conta Conjunta')], default='corrente')),
-                ('conta_destino', models.CharField(choices=[('corrente', 'Conta-Corrente'), ('poupanca', 'Conta Poupança'), ('salario', 'Conta Salário'), ('digital', 'Conta Digital'), ('empresarial', 'Conta PJ / Empresarial'), ('conjunta', 'Conta Conjunta')])),
-            ],
-            options={
-                'abstract': False,
-            },
-        ),
     ]

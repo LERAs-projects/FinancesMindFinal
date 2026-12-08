@@ -10,16 +10,23 @@
 
 {% block content %}
         <div class="container">
-            <form id="formSaldo" onsubmit="validarESeguir(event)">
+            <form id="formSaldo" method="post">
+                {% csrf_token %}
+                {{ wizard.management_form }}
                 <fieldset>
                     <legend><h1 class="title">Seu saldo</h1></legend>
                     <div>
-                        <label for="saldo">Insira seu saldo bancário atual:</label>
-                        <input type="text" name="saldo" id="saldo" onclick="inserirSaldo()" placeholder="R$ 0.00" required>
+                        <label for="{{ form.saldo.id_for_label }}">Insira seu saldo bancário atual:</label>
+                        <input type="text" name="perguntasSaldo-saldo" id="{{ form.saldo.id_for_label }}" onclick="inserirSaldo()" placeholder="R$ 0.00" value="{{ form.saldo.value|default_if_none:'' }}">
                     </div>
                     <p class="legend-saldo">Este saldo será o valor inicial da sua conta no app.</p>
 
-                    <button type="submit" id="button">Continuar</button> 
+                    {% if wizard.steps.prev %}
+                        <button type="submit" name="wizard_goto_step" value="{{ wizard.steps.prev }}" formnovalidate>Voltar</button>
+                    {% endif %}
+                    <button type="submit">
+                        {% if wizard.steps.current == wizard.steps.last %}Concluir{% else %}Próximo{% endif %}
+                    </button>
                 </fieldset>
             </form>
         </div>

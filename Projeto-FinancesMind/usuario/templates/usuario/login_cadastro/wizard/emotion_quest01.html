@@ -5,7 +5,8 @@
 
 {% block content %}
     <div class="container quest01">
-        <form id="formEmocao01" onsubmit="validarEmocao01ESeguir(event)">
+        <form id="formEmocao01" method="post">
+            {% csrf_token %}
             <fieldset>
                 <legend><h1 class="title">Quais emoções você tem sentido com mais frequência?</h1></legend>
                 <div class="checkbox-container">
@@ -49,7 +50,12 @@
                     <label for="paz">Paz</label>
                 </div>
 
-                <button type="submit" id="button">Continuar</button> 
+                {% if wizard.steps.prev %}
+                    <button type="submit" name="wizard_goto_step" value="{{ wizard.steps.prev }}" formnovalidate>Voltar</button>
+                {% endif %}
+                <button type="submit">
+                    {% if wizard.steps.current == wizard.steps.last %}Concluir{% else %}Próximo{% endif %}
+                </button>
             </fieldset>
         </form>
     </div>

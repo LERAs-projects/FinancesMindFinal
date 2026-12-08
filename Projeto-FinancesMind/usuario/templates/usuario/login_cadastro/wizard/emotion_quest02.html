@@ -5,7 +5,8 @@
 
 {% block content %}
     <div class="container quest02">
-        <form id="formEmocao02" onsubmit="validarEmocao02ESeguir(event)">
+        <form id="formEmocao02" method="post">
+            {% csrf_token %}
             <fieldset>
                 <legend><h1 class="title">"Não me sinto bem comigo mesma não importa o que eu faça"</h1></legend>
                 <div class="range">
@@ -26,7 +27,12 @@
                     
                 </div>
 
-                <button type="submit" id="button">Continuar</button> 
+                {% if wizard.steps.prev %}
+                    <button type="submit" name="wizard_goto_step" value="{{ wizard.steps.prev }}" formnovalidate>Voltar</button>
+                {% endif %}
+                <button type="submit">
+                    {% if wizard.steps.current == wizard.steps.last %}Concluir{% else %}Próximo{% endif %}
+                </button> 
             </fieldset>
         </form>
     </div>

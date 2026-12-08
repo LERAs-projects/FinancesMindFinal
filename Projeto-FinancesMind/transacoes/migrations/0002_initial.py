@@ -25,9 +25,4 @@ class Migration(migrations.Migration):
             name='usuario',
             field=models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='Receita', to=settings.AUTH_USER_MODEL),
         ),
-        migrations.AddField(
-            model_name='transferencia',
-            name='usuario',
-            field=models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='Transferencia', to=settings.AUTH_USER_MODEL),
-        ),
     ]
