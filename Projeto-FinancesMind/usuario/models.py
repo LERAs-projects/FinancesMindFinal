@@ -54,7 +54,7 @@ class Usuario(AbstractUser):
 
 
 class Analise(models.Model):
-    from transacoes.models import Despesa, Receita, Transferencia
+    from transacoes.models import Despesa, Receita
     TOTALDIAS_CHOICES = [
         (7, "7 dias"),
         (15, "15 dias"),

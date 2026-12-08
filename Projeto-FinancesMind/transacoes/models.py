@@ -4,11 +4,14 @@ from django.core.validators import MinValueValidator
 from decimal import Decimal
 
 EMOCOES_CHOICES = [
-    ('feliz', 'Feliz'),
-    ('triste', 'Triste'),
-    ('ansioso', 'Ansioso'),
-    ('estressado', 'Estressado'),
-    ('paz', 'Paz')
+    ('ansioso','Ansioso'),
+    ('cansado','Cansado'),
+    ('empolgado','Empolgado'),
+    ('feliz','Feliz'),
+    ('irritado','Irritado'),
+    ('normal','Normal'),
+    ('triste','Triste'),
+    ('apatico', 'Apático')
 ]
 
 LANCAMENTO_CHOICES = [
@@ -20,7 +23,7 @@ LANCAMENTO_CHOICES = [
 class Transacao(models.Model):
 
     usuario = models.ForeignKey(Usuario, on_delete=models.CASCADE, related_name='%(class)ss')
-    valor = models.DecimalField(max_digits=12, decimal_places=2, validators=[MinValueValidator(Decimal('0.01'))])
+    valor = models.DecimalField(max_digits=12, decimal_places=2, validators=[MinValueValidator(Decimal('0.01'))], default=0)
     data = models.DateField()
     descricao = models.TextField(blank=True)
     emocao = models.CharField(max_length=20, choices=EMOCOES_CHOICES)

@@ -210,7 +210,7 @@ main{
 
 .registro-conteudo {
   flex: 1;
-  max-width: 100%;
+  max-width: 150%;
   padding: 2rem 1.6rem 4rem;
   box-sizing: border-box;
   display: flex;
@@ -371,7 +371,6 @@ main{
   height: 2.4rem;
 }
 
-
 .selecionar-emocao {
   display: flex;
   justify-content: center;
@@ -384,6 +383,7 @@ main{
   min-height: 6rem;
   width: 100%;
   max-width: 36rem;
+  position: relative;
 }
 
 /* cada opção */
