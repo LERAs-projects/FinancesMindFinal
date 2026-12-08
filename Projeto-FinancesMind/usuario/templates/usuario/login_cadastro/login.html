@@ -10,17 +10,25 @@
 
 {% block content %}
         <div class="container">
-            <form id="formLogin" onsubmit="validarLoginESeguir(event)">
+            <form id="formLogin" method="post">
+                {% csrf_token %}
                 <fieldset>
                     <legend><h1 class="title">Entrar</h1></legend>
+                    <div class="text-danger">{{ form.non_fields_errors }}</div>
                     <div>
-                        <label for="email">Email:</label>
-                        <input type="email" name="email" id="email" required>
+                        <label for="{{ form.email.id_for_label }}">Email:</label>
+                        <input type="email" name="email" id="{{ form.email.id_for_label }}" required>
+                        {% if form.email.errors %}
+                            <div class="text-danger">{{ form.email.errors }}</div>
+                        {% endif %}
                     </div>
                     
                     <div>
-                        <label for="senha">Senha:</label>
-                        <input type="password" name="senha" id="senha" required>
+                        <label for="{{ form.password.id_for_label }}">Senha:</label>
+                        <input type="password" name="password" id="{{ form.password.id_for_label }}" required>
+                        {% if form.password.errors %}
+                            <div class="text-danger">{{ form.password.errors }}</div>
+                        {% endif %}
                         <a href="{% url 'usuario:resetPassword' %}" class="forgot-password">Esqueci minha senha</a>
                         <a href="{% url 'usuario:signin' %}" class="forgot-password">Criar uma conta</a>
                         

@@ -14,8 +14,11 @@
             <p class="p-logout">Tem certeza que deseja sair?</p>
             
             <div class="btns">
-                <button type="submit">Sair</button>
-                <button class="back" type="submit"><a id="button" href="{# página principal #}">Voltar</a></button>
+                <form id="form-logout" method="post" action="{% url 'usuario:logout-definitivo' %}">
+                    {% csrf_token %}
+                    <button type="submit">Sair</button>
+                </form>
+                <button class="back" type="submit"><a id="button" href="{% url 'home' %}">Voltar</a></button>
             </div>
         </div>
 {% endblock content%}

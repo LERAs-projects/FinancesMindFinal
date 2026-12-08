@@ -39,6 +39,21 @@ h1 {
     font-size: 3rem;
 }
 
+.text-danger{
+    text-decoration: none;
+    list-style-type: none;
+    color: red;
+}
+
+.text-danger li{
+    font-size: 1.3rem;
+}
+
+.text-danger li::marker {
+    content: "";
+}
+
+
 .content {
     width: 100%;
     min-height: 100vh;
@@ -202,6 +217,14 @@ form > fieldset .legend-saldo {
 
 .container form fieldset .range > div > input[type="range"] {
     accent-color: var(--secondary_color);
+}
+
+#form-logout {
+    width: fit-content;
+    height: fit-content;
+    box-shadow: none;
+    padding: 0;
+    
 }
 
 /* --------------- media queries --------------- */

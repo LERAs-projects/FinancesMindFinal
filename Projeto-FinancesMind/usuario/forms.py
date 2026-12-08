@@ -37,3 +37,8 @@ class SaldoForm(forms.Form):
 class InformacoesForm(forms.Form):
     profissao = forms.CharField(max_length=200)
     renda_mensal = forms.DecimalField(max_digits=10, decimal_places=2)
+
+class LoginForm(forms.Form):
+    email = forms.EmailField(widget=forms.EmailInput)
+    password = forms.CharField(widget=forms.PasswordInput)
+

@@ -1,10 +1,12 @@
 from django.contrib import messages
-from django.contrib.auth import login
+from django.contrib.auth import login, authenticate
 from django.db import transaction
 from django.shortcuts import render, redirect
 from .forms import *
 from formtools.wizard.views import SessionWizardView
 
+
+# accounts (login and sign up)
 
 TEMPLATES_SIGNIN = {
     "signin": "usuario/login_cadastro/wizard/signin.html",
@@ -28,12 +30,22 @@ class CadastroWizard(SessionWizardView):
         return redirect("home")
 
 
-
-
-
-# Accounts (login and sign up)
 def login_account(request):
-    return render(request, "usuario/login_cadastro/login.html")
+    if request.method == "POST":
+        form = LoginForm(request.POST)
+        if form.is_valid():
+            usuario = authenticate(
+                request,
+                email=form.cleaned_data["email"],
+                password=form.cleaned_data["password"],
+            )
+            if usuario is not None:
+                login(request, usuario)
+                return redirect("home")
+            form.add_error(None, "Usuário ou senha inválidos.")
+    else:
+        form = LoginForm()
+    return render(request, "usuario/login_cadastro/login.html" )
 
 def resetPassword(request):
     return render(request, "usuario/login_cadastro/reset_password.html")
