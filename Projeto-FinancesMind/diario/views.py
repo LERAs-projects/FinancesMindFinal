@@ -2,4 +2,4 @@ from django.shortcuts import render
 
 
 def diario_view(request):
-    return render(request, 'diario/diario.html')
+    return render(request, "diario/diario.html")

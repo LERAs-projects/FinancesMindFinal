@@ -1,8 +1,8 @@
 from django.urls import path
 from .views import *
 
-app_name = 'diario'
+app_name = "diario"
 
 urlpatterns = [
-    path('', diario_view, name='diario'),
+    path("", diario_view, name="diario"),
 ]

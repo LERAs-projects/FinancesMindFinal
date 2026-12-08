@@ -7,35 +7,110 @@ class Migration(migrations.Migration):
 
     initial = True
 
-    dependencies = [
-    ]
+    dependencies = []
 
     operations = [
         migrations.CreateModel(
-            name='Despesa',
+            name="Despesa",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('data', models.DateField()),
-                ('descricao', models.TextField(blank=True)),
-                ('emocao', models.CharField(choices=[('feliz', 'Feliz'), ('triste', 'Triste'), ('ansioso', 'Ansioso'), ('estressado', 'Estressado'), ('paz', 'Paz')])),
-                ('lancamento', models.CharField(choices=[('recorrente', 'Recorrente'), ('parcelado', 'Parcelado'), ('unico', 'Único')])),
-                ('categoria', models.CharField(choices=[('alimentacao', 'Alimentação'), ('moradia', 'Moradia'), ('transporte', 'Transporte'), ('saude', 'Saúde'), ('educacao', 'Educação'), ('lazer', 'Lazer'), ('vestuario', 'Vestuário'), ('contas', 'Contas (água, luz, internet)'), ('compras', 'Compras'), ('higiene', 'Higiene pessoal'), ('impostos', 'Impostos e taxas'), ('dividas', 'Dívidas e empréstimos'), ('animais', 'Animais de estimação'), ('outros', 'Outros')])),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True,
+                        primary_key=True,
+                        serialize=False,
+                        verbose_name="ID",
+                    ),
+                ),
+                ("data", models.DateField()),
+                ("descricao", models.TextField(blank=True)),
+                (
+                    "emocao",
+                    models.CharField(
+                        choices=[
+                            ("feliz", "Feliz"),
+                            ("triste", "Triste"),
+                            ("ansioso", "Ansioso"),
+                            ("estressado", "Estressado"),
+                            ("paz", "Paz"),
+                        ]
+                    ),
+                ),
+                (
+                    "lancamento",
+                    models.CharField(
+                        choices=[
+                            ("recorrente", "Recorrente"),
+                            ("parcelado", "Parcelado"),
+                            ("unico", "Único"),
+                        ]
+                    ),
+                ),
+                (
+                    "categoria",
+                    models.CharField(
+                        choices=[
+                            ("alimentacao", "Alimentação"),
+                            ("moradia", "Moradia"),
+                            ("transporte", "Transporte"),
+                            ("saude", "Saúde"),
+                            ("educacao", "Educação"),
+                            ("lazer", "Lazer"),
+                            ("vestuario", "Vestuário"),
+                            ("contas", "Contas (água, luz, internet)"),
+                            ("compras", "Compras"),
+                            ("higiene", "Higiene pessoal"),
+                            ("impostos", "Impostos e taxas"),
+                            ("dividas", "Dívidas e empréstimos"),
+                            ("animais", "Animais de estimação"),
+                            ("outros", "Outros"),
+                        ]
+                    ),
+                ),
             ],
             options={
-                'abstract': False,
+                "abstract": False,
             },
         ),
         migrations.CreateModel(
-            name='Receita',
+            name="Receita",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('data', models.DateField()),
-                ('descricao', models.TextField(blank=True)),
-                ('emocao', models.CharField(choices=[('feliz', 'Feliz'), ('triste', 'Triste'), ('ansioso', 'Ansioso'), ('estressado', 'Estressado'), ('paz', 'Paz')])),
-                ('lancamento', models.CharField(choices=[('recorrente', 'Recorrente'), ('parcelado', 'Parcelado'), ('unico', 'Único')])),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True,
+                        primary_key=True,
+                        serialize=False,
+                        verbose_name="ID",
+                    ),
+                ),
+                ("data", models.DateField()),
+                ("descricao", models.TextField(blank=True)),
+                (
+                    "emocao",
+                    models.CharField(
+                        choices=[
+                            ("feliz", "Feliz"),
+                            ("triste", "Triste"),
+                            ("ansioso", "Ansioso"),
+                            ("estressado", "Estressado"),
+                            ("paz", "Paz"),
+                        ]
+                    ),
+                ),
+                (
+                    "lancamento",
+                    models.CharField(
+                        choices=[
+                            ("recorrente", "Recorrente"),
+                            ("parcelado", "Parcelado"),
+                            ("unico", "Único"),
+                        ]
+                    ),
+                ),
             ],
             options={
-                'abstract': False,
+                "abstract": False,
             },
         ),
     ]

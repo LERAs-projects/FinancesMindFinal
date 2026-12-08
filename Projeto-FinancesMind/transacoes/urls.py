@@ -2,7 +2,7 @@ from django.urls import path, include
 from .views import *
 
 urlpatterns = [
-    path('nova-despesa/', novaDespesa, name='nova_despesa'),
-    path('nova-receita/', novaReceita, name='nova_receita'),
-    path('historico/', historico, name='historico'),
+    path("nova-despesa/", novaDespesa, name="nova_despesa"),
+    path("nova-receita/", novaReceita, name="nova_receita"),
+    path("historico/", historico, name="historico"),
 ]

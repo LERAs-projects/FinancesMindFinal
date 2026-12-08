@@ -82,4 +82,16 @@ function editModal() {
         }
         e.stopImmediatePropagation()
     })
-}
+};
+
+
+const input = document.getElementById("input-foto");
+const img = document.getElementById("avatar-img");
+if (!input) return; 
+
+input.addEventListener("change", () => {
+    const arquivo = input.files[0];
+    if (!arquivo) return;
+    img.src = URL.createObjectURL(arquivo);   // mostra a nova foto imediatamente
+    input.form.submit();                       // envia sozinho, sem botão
+});

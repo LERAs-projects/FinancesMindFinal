@@ -6,6 +6,7 @@ from .managers import UsuarioManager
 from core.models import Pin
 from .managers import UsuarioManager
 
+
 class Usuario(AbstractUser):
     username = None
     first_name = None
@@ -14,29 +15,35 @@ class Usuario(AbstractUser):
     nome = models.CharField(max_length=80, null=False, blank=False)
     email = models.EmailField(null=False, blank=False)
     data_nascimento = models.DateField(null=False, blank=False)
-    saldo = models.DecimalField(max_digits=17, decimal_places=2, null=False, blank=False, default=0)
+    saldo = models.DecimalField(
+        max_digits=17, decimal_places=2, null=False, blank=False, default=0
+    )
     profissao = models.CharField(max_length=200, blank=True, null=False)
-    renda_mensal = models.DecimalField(max_digits=10, decimal_places=2, blank=True, null=True)
+    renda_mensal = models.DecimalField(
+        max_digits=10, decimal_places=2, blank=True, null=True
+    )
 
-    foto = models.ImageField(null=True, blank=True)
+    foto = models.ImageField(
+        null=True,
+        blank=True,
+        upload_to="fotos_perfil/",
+    )
     pins_curtidos = models.ManyToManyField(Pin, blank=True)
 
-    #password herdado
+    # password é herdado
 
-    USERNAME_FIELD = 'email'
-    REQUIRED_FIELDS = ['nome', 'data_nascimento'] # Na hora de criar um superuser, será pedido esses campos, além do email e senha.
-
+    USERNAME_FIELD = "email"
+    REQUIRED_FIELDS = [
+        "nome",
+        "data_nascimento",
+    ]  # Na hora de criar um superuser, será pedido esses campos, além do email e senha.
 
     objects = UsuarioManager()
 
     class Meta:
         constraints = [
-            models.UniqueConstraint(
-                fields=['email'],
-                name="usuario_email_ci_unique"
-            )
+            models.UniqueConstraint(fields=["email"], name="usuario_email_ci_unique")
         ]
-
 
     def __str__(self):
         return self.nome
@@ -55,6 +62,7 @@ class Usuario(AbstractUser):
 
 class Analise(models.Model):
     from transacoes.models import Despesa, Receita
+
     TOTALDIAS_CHOICES = [
         (7, "7 dias"),
         (15, "15 dias"),
@@ -64,12 +72,13 @@ class Analise(models.Model):
     ]
 
     usuario = models.ForeignKey(
-        Usuario,
-        on_delete=models.PROTECT,
-        related_name='Analise'
+        Usuario, on_delete=models.PROTECT, related_name="Analise"
     )
     data = models.DateField()
     periodo_dias = models.IntegerField(choices=TOTALDIAS_CHOICES)
-    despesas = models.ManyToManyField(Despesa,)
-    receitas = models.ManyToManyField(Receita,)
-
+    despesas = models.ManyToManyField(
+        Despesa,
+    )
+    receitas = models.ManyToManyField(
+        Receita,
+    )

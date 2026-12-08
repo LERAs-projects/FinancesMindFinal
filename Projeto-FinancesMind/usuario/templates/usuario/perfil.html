@@ -8,28 +8,35 @@
 {% endblock extralink %}
 
 {% block main %}
-
     <div class="content">
         <section class="perfil-info">
 
             <div class="user align-center">
-                <img src="{% static 'usuario/img/profile_icon.jpg' %}" alt="rita">
+                <img id="avatar-img" src="{% if usuario.foto %} {{ usuario.foto.url }} {% else %} {% static 'usuario/img/profile_icon.jpg' %} {% endif %}" 
+                alt="Foto de perfil">
                 <div id="editar">
-                    <h2>Eduarda</h2>
-                    <p>eduarda@gmail.com</p>
+                    <h2>{{ usuario.primeiro_nome }}</h2>
+                    <p>{{ usuario.email }}</p>
                     <div class="flex btn-container">
-                        <button type="button" onclick="editModal(); event.stopImmediatePropagation()" class="btn">Editar perfil</button>
-                        <button type="button" class="btn">Editar foto</button>
+                        <button type="button" id="btn-edit-perfil" class="btn">Editar perfil</button>
+                        <form method="post" enctype="multipart/form-data" id="form-foto">
+                            {% csrf_token %}
+                            <input type="hidden" name="form_name" value="foto">
+                            <label for="{{ foto_form.foto.id_for_label }}" class="avatar">
+                                <button type="button" class="btn" id="btn-edit-foto" onclick="mudarFoto()">Editar foto</button>
+                            </label>
+                            {{ foto_form.foto }}
+                        </form>
                     </div>
                 </div>
             </div>
             <div class="perfil-edit">
                 <h3>Minhas informações</h3>
                 <ul class="back-white shadow">
-                    <li>Nome: Eduarda Guedes Moura</li>
-                    <li>Data de nascimento: 06/08/2007</li>
-                    <li>Profissão: Estudante</li>
-                    <li>Renda Mensal: R$ 400,00</li>
+                    <li>Nome: {{ usuario.nome }}</li>
+                    <li>Data de nascimento: {{ usuario.data_nascimento }}</li>
+                    <li>Profissão: {{ usuario.profissao }}</li>
+                    <li>Renda Mensal: R$ {{ usuario.renda_mensal }}</li>
                 </ul>
             </div>
         </section>
@@ -148,38 +155,140 @@
         <span class="material-symbols-outlined close">close</span>
         <div class="header-edit">
             <h2>Editar Perfil</h2>
-            <img src="../assets/img/profile_icon.jpg" alt="">
+            <img src="{% if usuario.foto %} {{ usuario.foto.url }} {% else %} {% static 'usuario/img/profile_icon.jpg' %} {% endif %}" 
+            alt="Foto de perfil">
         </div>
-        <form action="">
+        <form method="post">
+            {% csrf_token %}
+            <input type="hidden" name="form_name" value="perfil">
+
             <div class="col1">
                 <div>
-                    <label for="nome">Nome:</label>
-                    <input type="text" name="nome" id="nome">
+                <label for="{{ perfil_form.nome.id_for_label }}">Nome:</label>
+                {{ perfil_form.nome }} {{ perfil_form.nome.errors }}
                 </div>
                 <div>
-                    <label for="email">Email:</label>
-                    <input type="text" name="email" id="email">
+                <label for="{{ perfil_form.data_nascimento.id_for_label }}">Data de Nascimento:</label>
+                <input type="date" name="data_nascimento" id="{{ perfil_form.data_nascimento.id_for_label }}" value="{{ perfil_form.data_nascimento.value|default_if_none:'' }}">
+                {% if perfil_form.data_nascimento.errors %}
+                    <div class="text-danger">{{ perfil_form.data_nascimento.errors }}</div>
+                {% endif %}
                 </div>
             </div>
             <div class="col2">
                 <div>
-                    <label for="profissao">Profissão:</label>
-                    <input type="text" name="profissao" id="profissao">
+                <label for="{{ perfil_form.profissao.id_for_label }}">Profissão:</label>
+                {{ perfil_form.profissao }} {{ perfil_form.profissao.errors }}
                 </div>
                 <div>
-                    <label for="renda">Renda:</label>
-                    <input type="number" name="renda" id="renda">
+                <label for="{{ perfil_form.renda_mensal.id_for_label }}">Renda:</label>
+                {{ perfil_form.renda_mensal }} {{ perfil_form.renda_mensal.errors }}
                 </div>
             </div>
             <div class="btns">
                 <button type="submit">Salvar</button>
-                <button class="back" type="submit"><a id="button" href="">Voltar</a></button>
+                <button type="button" class="back" id="btn-voltar">Voltar</button>
             </div>
         </form>
     </div>
 {% endblock main %}
 
 {% block scripts %}
-    <script src="{% static 'usuario/js/perfil.js' %}" defer>
-    </script>
+<script defer>
+// nav e header
+
+let menu = document.querySelector('.menu-symbol')
+let nav = document.querySelector('.nav-hidden')
+let smallScreen = document.querySelector('.small-screen')
+let close = document.querySelector('.close')
+
+menu.addEventListener('click', () => {
+    if (nav.getAttribute('class') == 'nav-hidden') {
+        nav.classList.add('nav-active')
+        nav.classList.remove('nav-hidden')
+    } else {
+        nav.classList.remove('nav-active')
+        nav.classList.add('nav-hidden')
+    }
+})
+
+close.addEventListener('click', () => {
+if (nav.getAttribute('class') == 'nav-active') {
+    nav.classList.remove('nav-active')
+    nav.classList.add('nav-hidden')
+}
+
+})
+
+// botao flutuante
+
+function openButton() {
+let containerButtons = document.getElementById('buttons')
+let addTransiction = document.querySelector('.add-transaction')
+const main = document.getElementById('content')
+
+if (containerButtons.getAttribute('class') === 'open') {
+    containerButtons.classList.remove('open')
+    containerButtons.classList.add('buttons')
+    addTransiction.id = 'add-transaction'
+} else {
+    containerButtons.classList.remove('buttons')
+    containerButtons.classList.add('open')
+    addTransiction.id = 'open-buttons'
+}
+
+
+main.addEventListener('click', (e) => {
+    console.log(e.target)
+    if ((main.contains(e.target) || e.target == main) && addTransiction.id == 'open-buttons') {
+    containerButtons.classList.remove('open')
+    containerButtons.classList.add('buttons')
+    addTransiction.id = 'add-transaction'
+    }
+})
+}
+document.addEventListener("DOMContentLoaded", () => {
+    // painel de edição do perfil
+    const btnEditarPerfil = document.getElementById("btn-edit-perfil");
+    const editPerfil = document.getElementById("edit-perfil");
+    const closeEdit = editPerfil.querySelector(".close");
+    const btnVoltar = document.getElementById("btn-voltar");
+
+    const abrir = () => {
+        editPerfil.classList.add("show-edit");
+        editPerfil.classList.remove("hidden-edit");
+    };
+    const fechar = () => {
+        editPerfil.classList.remove("show-edit");
+        editPerfil.classList.add("hidden-edit");
+    };
+
+    btnEditarPerfil.addEventListener("click", (e) => {
+        e.stopPropagation();           // evita que este mesmo clique feche o painel logo em seguida
+        abrir();
+    });
+    closeEdit.addEventListener("click", fechar);
+    btnVoltar.addEventListener("click", fechar);
+    document.addEventListener("click", (e) => {      // clique fora do painel fecha
+        if (editPerfil.classList.contains("show-edit") && !editPerfil.contains(e.target)) {
+            fechar();
+        }
+    });
+
+    // foto de perfil
+    const inputFoto = document.getElementById("input-foto");
+    const btnFoto = document.getElementById("btn-edit-foto");
+    const fotos = document.querySelectorAll(".foto-usuario");
+
+    if (inputFoto && btnFoto) {
+        btnFoto.addEventListener("click", () => inputFoto.click());   // abre o seletor
+        inputFoto.addEventListener("change", () => {
+            const arquivo = inputFoto.files[0];
+            if (!arquivo) return;                                      // aqui o return está dentro de função
+            fotos.forEach((img) => { img.src = URL.createObjectURL(arquivo); });
+            inputFoto.form.submit();
+        });
+    }
+});
+</script>
 {% endblock scripts %}
