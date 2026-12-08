@@ -1,4 +1,5 @@
 from django.shortcuts import render, redirect
+from collections import defaultdict
 from django.utils import timezone
 from datetime import timedelta
 from .forms import *
@@ -39,4 +40,15 @@ def novaReceita(request):
     return render(request, 'transacoes/nova_receita.html', {'form': form, 'today': today, 'yesterday': yesterday})
 
 def historico(request):
-    return render(request, 'transacoes/historico.html')
+    receitas = Receita.objects.all().order_by('data')
+    despesas = Despesa.objects.all().order_by('data')
+
+    grupos = defaultdict(lambda: {'receitas': [], 'despesas': []})
+    for r in receitas:
+        grupos[r.data]['receitas'].append(r)
+    for d in despesas:
+        grupos[d.data]['despesas'].append(d)
+
+    transacoes = sorted(grupos.items())
+
+    return render(request, 'transacoes/historico.html', {'transacoes': transacoes})

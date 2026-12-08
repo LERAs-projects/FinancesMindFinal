@@ -23,126 +23,45 @@
                 </div>
             </div>
             <div class="historico">
-                <!-- o adequado, caso tivesse back, seria se houvesse um "for" para que o elemento .transaction repetisse de acordo com os registros presentes no banco de dados. Dessa forma, a tag div também faria parte desse "for". -->
+                
                 <div class="transaction">
-                    <h3>qua., 27 de agosto</h3>
-                    <div>
-                        <div class="inf-transaction">
-                            <span class="material-symbols-outlined">directions_car</span>
-                            <div>
-                                <p>Compra de um pneu</p>
-                                <p class="legend">Carteira | <span class="despesa">Despesa</span></p>
+                    {% for data, grupo in transacoes %}
+
+                        <h3>{{ data }}</h3>
+                        
+                        {% for receita in grupo.receitas %}
+                        <div>
+                            <div class="inf-transaction">
+                                <span></span>
+                                <div>
+                                    <p>{{ receita.descricao|truncatechars:50 }}</p>
+                                    <p class="legend"><span class="despesa">Receita</span></p>
+                                </div>
+                            </div>
+                            <div class="valor">
+                                <p><strong>R$ {{ receita.valor }}</strong></p>
+                                <p class="legend">{{ receita.lancamento }}</p>
                             </div>
                         </div>
-                        <div class="valor">
-                            <p><strong>R$ 500,00</strong></p>
-                            <p class="legend">lançamento</p>
-                        </div>
-                    </div>
-                    <div>
-                        <div class="inf-transaction">
-                            <span class="material-symbols-outlined">directions_car</span>
-                            <div>
-                                <p>Concerto do carro</p>
-                                <p class="legend">Carteira | <span class="despesa">Despesa</span></p>
+                        {% endfor %}
+
+                        {% for despesa in grupo.despesas %}
+                        <div>
+                            <div class="inf-transaction">
+                                <span></span>
+                                <div>
+                                    <p>{{ despesa.descricao|truncatechars:50 }}</p>
+                                    <p class="legend"><span class="despesa">Despesa</span></p>
+                                </div>
+                            </div>
+                            <div class="valor">
+                                <p><strong>R$ {{ despesa.valor }}</strong></p>
+                                <p class="legend">{{ despesa.lancamento }}</p>
                             </div>
                         </div>
-                        <div class="valor">
-                            <p><strong>R$ 45,00</strong></p>
-                            <p class="legend">lançamento</p>
-                        </div>
-                    </div>
-                    <div>
-                        <div class="inf-transaction">
-                            <span class="material-symbols-outlined">directions_car</span>
-                            <div>
-                                <p>Concerto do carro</p>
-                                <p class="legend">Carteira | <span class="despesa">Despesa</span></p>
-                            </div>
-                        </div>
-                        <div class="valor">
-                            <p><strong>R$ 45,00</strong></p>
-                            <p class="legend">lançamento</p>
-                        </div>
-                    </div>
-                    <div>
-                        <div class="inf-transaction">
-                            <span class="material-symbols-outlined">directions_car</span>
-                            <div>
-                                <p>Concerto do carro</p>
-                                <p class="legend">Carteira | <span class="despesa">Despesa</span></p>
-                            </div>
-                        </div>
-                        <div class="valor">
-                            <p><strong>R$ 45,00</strong></p>
-                            <p class="legend">lançamento</p>
-                        </div>
-                    </div>
-                    <div>
-                        <div class="inf-transaction">
-                            <span class="material-symbols-outlined">directions_car</span>
-                            <div>
-                                <p>Concerto do carro</p>
-                                <p class="legend">Carteira | <span class="despesa">Despesa</span></p>
-                            </div>
-                        </div>
-                        <div class="valor">
-                            <p><strong>R$ 45,00</strong></p>
-                            <p class="legend">lançamento</p>
-                        </div>
-                    </div>
-                    <div>
-                        <div class="inf-transaction">
-                            <span class="material-symbols-outlined">directions_car</span>
-                            <div>
-                                <p>Concerto do carro</p>
-                                <p class="legend">Carteira | <span class="despesa">Despesa</span></p>
-                            </div>
-                        </div>
-                        <div class="valor">
-                            <p><strong>R$ 45,00</strong></p>
-                            <p class="legend">lançamento</p>
-                        </div>
-                    </div>
-                    <div>
-                        <div class="inf-transaction">
-                            <span class="material-symbols-outlined">directions_car</span>
-                            <div>
-                                <p>Concerto do carro</p>
-                                <p class="legend">Carteira | <span class="despesa">Despesa</span></p>
-                            </div>
-                        </div>
-                        <div class="valor">
-                            <p><strong>R$ 45,00</strong></p>
-                            <p class="legend">lançamento</p>
-                        </div>
-                    </div>
-                    <div>
-                        <div class="inf-transaction">
-                            <span class="material-symbols-outlined">directions_car</span>
-                            <div>
-                                <p>Concerto do carro</p>
-                                <p class="legend">Carteira | <span class="despesa">Despesa</span></p>
-                            </div>
-                        </div>
-                        <div class="valor">
-                            <p><strong>R$ 45,00</strong></p>
-                            <p class="legend">lançamento</p>
-                        </div>
-                    </div>
-                    <div>
-                        <div class="inf-transaction">
-                            <span class="material-symbols-outlined">directions_car</span>
-                            <div>
-                                <p>Concerto do carro</p>
-                                <p class="legend">Carteira | <span class="despesa">Despesa</span></p>
-                            </div>
-                        </div>
-                        <div class="valor">
-                            <p><strong>R$ 45,00</strong></p>
-                            <p class="legend">lançamento</p>
-                        </div>
-                    </div>
+                        {% endfor %}
+
+                    {% endfor %}
                 </div>
             </div>
         </div>
