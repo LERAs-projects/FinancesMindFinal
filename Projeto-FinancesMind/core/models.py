@@ -1,5 +1,5 @@
 from django.db import models
-
+from django.conf import settings
 
 class Pin(models.Model):
     texto = models.TextField(max_length=300)

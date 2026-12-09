@@ -20,8 +20,4 @@ urlpatterns = [
     path("confirmar-saida/", LogoutView.as_view(), name="logout-definitivo"),
     # PERFIL
     path("perfil/", perfil_view, name="perfil"),  # precisará do ID depois
-    # ANALISE
-    path(
-        "analise/", analise_view, name="analise"
-    ),  # precisará do ID depois e outro para criar análise, por exemplo.
 ]

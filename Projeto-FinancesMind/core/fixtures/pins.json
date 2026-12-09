@@ -1,0 +1,35 @@
+
+[
+    {
+        "model": "core.pin",
+        "pk": 1,
+        "fields": {
+            "texto": "Não gaste mais do que você ganha. O controle financeiro começa com escolhas conscientes.",
+            "fontes": "Educação financeira"
+        }
+    },
+    {
+        "model": "core.pin",
+        "pk": 2,
+        "fields": {
+            "texto": "Antes de comprar algo, pergunte-se se você realmente precisa daquilo.",
+            "fontes": "Organização financeira"
+        }
+    },
+    {
+        "model": "core.pin",
+        "pk": 3,
+        "fields": {
+            "texto": "Poupar pequenas quantias regularmente pode fazer uma grande diferença no futuro.",
+            "fontes": "Planejamento financeiro"
+        }
+    },
+    {
+        "model": "core.pin",
+        "pk": 4,
+        "fields": {
+            "texto": "Tenha uma reserva de emergência para lidar com imprevistos sem comprometer seu orçamento.",
+            "fontes": "Planejamento financeiro"
+        }
+    }
+]
