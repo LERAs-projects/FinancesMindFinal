@@ -10,24 +10,27 @@ class Migration(migrations.Migration):
     initial = True
 
     dependencies = [
-        ('transacoes', '0001_initial'),
+        ("transacoes", "0001_initial"),
         migrations.swappable_dependency(settings.AUTH_USER_MODEL),
     ]
 
     operations = [
         migrations.AddField(
-            model_name='despesa',
-            name='usuario',
-            field=models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='Despesa', to=settings.AUTH_USER_MODEL),
+            model_name="despesa",
+            name="usuario",
+            field=models.ForeignKey(
+                on_delete=django.db.models.deletion.CASCADE,
+                related_name="Despesa",
+                to=settings.AUTH_USER_MODEL,
+            ),
         ),
         migrations.AddField(
-            model_name='receita',
-            name='usuario',
-            field=models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='Receita', to=settings.AUTH_USER_MODEL),
-        ),
-        migrations.AddField(
-            model_name='transferencia',
-            name='usuario',
-            field=models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='Transferencia', to=settings.AUTH_USER_MODEL),
+            model_name="receita",
+            name="usuario",
+            field=models.ForeignKey(
+                on_delete=django.db.models.deletion.CASCADE,
+                related_name="Receita",
+                to=settings.AUTH_USER_MODEL,
+            ),
         ),
     ]

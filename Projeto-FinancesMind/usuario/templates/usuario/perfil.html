@@ -8,28 +8,35 @@
 {% endblock extralink %}
 
 {% block main %}
-
     <div class="content">
         <section class="perfil-info">
 
             <div class="user align-center">
-                <img src="{% static 'usuario/img/profile_icon.jpg' %}" alt="rita">
+                <img id="avatar-img" src="{% if usuario.foto %} {{ usuario.foto.url }} {% else %} {% static 'usuario/img/profile_icon.jpg' %} {% endif %}" 
+                alt="Foto de perfil">
                 <div id="editar">
-                    <h2>Eduarda</h2>
-                    <p>eduarda@gmail.com</p>
+                    <h2>{{ usuario.primeiro_nome }}</h2>
+                    <p>{{ usuario.email }}</p>
                     <div class="flex btn-container">
-                        <button type="button" onclick="editModal(); event.stopImmediatePropagation()" class="btn">Editar perfil</button>
-                        <button type="button" class="btn">Editar foto</button>
+                        <button type="button" id="btn-edit-perfil" class="btn">Editar perfil</button>
+                        <form method="post" enctype="multipart/form-data" id="form-foto">
+                            {% csrf_token %}
+                            <input type="hidden" name="form_name" value="foto">
+                            <label for="{{ foto_form.foto.id_for_label }}" class="avatar">
+                                <button type="button" class="btn" id="btn-edit-foto" onclick="mudarFoto()">Editar foto</button>
+                            </label>
+                            {{ foto_form.foto }}
+                        </form>
                     </div>
                 </div>
             </div>
             <div class="perfil-edit">
                 <h3>Minhas informações</h3>
                 <ul class="back-white shadow">
-                    <li>Nome: Eduarda Guedes Moura</li>
-                    <li>Data de nascimento: 06/08/2007</li>
-                    <li>Profissão: Estudante</li>
-                    <li>Renda Mensal: R$ 400,00</li>
+                    <li>Nome: {{ usuario.nome }}</li>
+                    <li>Data de nascimento: {{ usuario.data_nascimento }}</li>
+                    <li>Profissão: {{ usuario.profissao }}</li>
+                    <li>Renda Mensal: R$ {{ usuario.renda_mensal }}</li>
                 </ul>
             </div>
         </section>
@@ -68,28 +75,29 @@
         <section class="analise-section">
             <h3>Minhas análises</h3>
             <div class="flex">
-                <form action="" method="get" class="periodo-dia-selecao tela-maior">
+                <form action="{% url 'usuario:realizar_analise' %}" method="post" class="periodo-dia-selecao tela-maior">
+                    {% csrf_token %}
                     <fieldset>
                         <legend class="leitor-de-tela-apenas">Selecione o período dos dias para a análise:</legend>
                         <div class="back-white shadow">
                             <div>
-                                <input type="radio" name="periodo-analise" id="item1-p-analise" value="7-dias">
+                                <input type="radio" name="periodo_dias" id="item1-p-analise" value="7">
                                 <label for="item1-p-analise">7 dias</label>
                             </div>
                             <div>
-                                <input type="radio" name="periodo-analise" id="item2-p-analise" value="15-dias" checked>
+                                <input type="radio" name="periodo_dias" id="item2-p-analise" value="15" checked>
                                 <label for="item2-p-analise">15 dias</label>
                             </div>
                             <div>
-                                <input type="radio" name="periodo-analise" id="item3-p-analise" value="30-dias">
+                                <input type="radio" name="periodo-analise" id="item3-p-analise" value="30">
                                 <label for="item3-p-analise">30 dias</label>
                             </div>
                             <div>
-                                <input type="radio" name="periodo-analise" id="item4-p-analise" value="60-dias">
+                                <input type="radio" name="periodo-analise" id="item4-p-analise" value="60">
                                 <label for="item4-p-analise">60 dias</label>
                             </div>
                             <div>
-                                <input type="radio" name="periodo-analise" id="item5-p-analise" value="90-dias">
+                                <input type="radio" name="periodo-analise" id="item5-p-analise" value="90">
                                 <label for="item5-p-analise">90 dias</label>
                             </div>
                         </div>
@@ -148,38 +156,45 @@
         <span class="material-symbols-outlined close">close</span>
         <div class="header-edit">
             <h2>Editar Perfil</h2>
-            <img src="../assets/img/profile_icon.jpg" alt="">
+            <img src="{% if usuario.foto %} {{ usuario.foto.url }} {% else %} {% static 'usuario/img/profile_icon.jpg' %} {% endif %}" 
+            alt="Foto de perfil">
         </div>
-        <form action="">
+        <form method="post">
+            {% csrf_token %}
+            <input type="hidden" name="form_name" value="perfil">
+
             <div class="col1">
                 <div>
-                    <label for="nome">Nome:</label>
-                    <input type="text" name="nome" id="nome">
+                <label for="{{ perfil_form.nome.id_for_label }}">Nome:</label>
+                {{ perfil_form.nome }} {{ perfil_form.nome.errors }}
                 </div>
                 <div>
-                    <label for="email">Email:</label>
-                    <input type="text" name="email" id="email">
+                <label for="{{ perfil_form.data_nascimento.id_for_label }}">Data de Nascimento:</label>
+                <input type="date" name="data_nascimento" id="{{ perfil_form.data_nascimento.id_for_label }}" value="{{ perfil_form.data_nascimento.value|default_if_none:'' }}">
+                {% if perfil_form.data_nascimento.errors %}
+                    <div class="text-danger">{{ perfil_form.data_nascimento.errors }}</div>
+                {% endif %}
                 </div>
             </div>
             <div class="col2">
                 <div>
-                    <label for="profissao">Profissão:</label>
-                    <input type="text" name="profissao" id="profissao">
+                <label for="{{ perfil_form.profissao.id_for_label }}">Profissão:</label>
+                {{ perfil_form.profissao }} {{ perfil_form.profissao.errors }}
                 </div>
                 <div>
-                    <label for="renda">Renda:</label>
-                    <input type="number" name="renda" id="renda">
+                <label for="{{ perfil_form.renda_mensal.id_for_label }}">Renda:</label>
+                {{ perfil_form.renda_mensal }} {{ perfil_form.renda_mensal.errors }}
                 </div>
             </div>
             <div class="btns">
                 <button type="submit">Salvar</button>
-                <button class="back" type="submit"><a id="button" href="">Voltar</a></button>
+                <button type="button" class="back" id="btn-voltar">Voltar</button>
             </div>
         </form>
     </div>
 {% endblock main %}
 
 {% block scripts %}
-    <script src="{% static 'usuario/js/perfil.js' %}" defer>
-    </script>
+<script src="{% static 'usuario/js/perfil.js' %}" defer>
+</script>
 {% endblock scripts %}

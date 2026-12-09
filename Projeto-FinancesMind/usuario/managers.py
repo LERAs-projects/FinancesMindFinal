@@ -1,12 +1,15 @@
 from django.contrib.auth.models import BaseUserManager
 
+
 class UsuarioManager(BaseUserManager):
     use_in_migrations = True
 
     def _create_user(self, email, password, **extra_fields):
         if not email:
             raise ValueError("O e-mail é obrigatório.")
-        email = self.normalize_email(email).lower() #lower porque a verificação será feita com o e-mail em lowercase.
+        email = self.normalize_email(
+            email
+        ).lower()  # lower porque a verificação será feita com o e-mail em lowercase.
         user = self.model(email=email, **extra_fields)
         user.set_password(password)
         user.save(using=self._db)
@@ -15,9 +18,9 @@ class UsuarioManager(BaseUserManager):
         return user
 
     def create_user(self, email, password=None, **extra_fields):
-        #Adicionando o campo "is_staff" com o valor False no extra_fields:
-        #No entanto, setdefault só adiciona se ainda não tiver sido definido anteriormente, nos argumentos.
-        extra_fields.setdefault("is_staff", False) 
+        # Adicionando o campo "is_staff" com o valor False no extra_fields:
+        # No entanto, setdefault só adiciona se ainda não tiver sido definido anteriormente, nos argumentos.
+        extra_fields.setdefault("is_staff", False)
         extra_fields.setdefault("is_superuser", False)
         return self._create_user(email, password, **extra_fields)
 

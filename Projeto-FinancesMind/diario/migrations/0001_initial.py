@@ -8,34 +8,67 @@ class Migration(migrations.Migration):
 
     initial = True
 
-    dependencies = [
-    ]
+    dependencies = []
 
     operations = [
         migrations.CreateModel(
-            name='MotivoDiario',
+            name="MotivoDiario",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('nome', models.CharField()),
-                ('img', models.ImageField(upload_to='')),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True,
+                        primary_key=True,
+                        serialize=False,
+                        verbose_name="ID",
+                    ),
+                ),
+                ("nome", models.CharField()),
+                ("img", models.ImageField(upload_to="")),
             ],
         ),
         migrations.CreateModel(
-            name='RegistroDiario',
+            name="RegistroDiario",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('data', models.DateField()),
-                ('texto', models.TextField(blank=True)),
-                ('motivos', models.ManyToManyField(blank=True, to='diario.motivodiario')),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True,
+                        primary_key=True,
+                        serialize=False,
+                        verbose_name="ID",
+                    ),
+                ),
+                ("data", models.DateField()),
+                ("texto", models.TextField(blank=True)),
+                (
+                    "motivos",
+                    models.ManyToManyField(blank=True, to="diario.motivodiario"),
+                ),
             ],
         ),
         migrations.CreateModel(
-            name='Emocao',
+            name="Emocao",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('nome', models.CharField()),
-                ('img', models.ImageField(upload_to='')),
-                ('registros', models.ForeignKey(on_delete=django.db.models.deletion.PROTECT, related_name='Emocao', to='diario.registrodiario')),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True,
+                        primary_key=True,
+                        serialize=False,
+                        verbose_name="ID",
+                    ),
+                ),
+                ("nome", models.CharField()),
+                ("img", models.ImageField(upload_to="")),
+                (
+                    "registros",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.PROTECT,
+                        related_name="Emocao",
+                        to="diario.registrodiario",
+                    ),
+                ),
             ],
         ),
     ]

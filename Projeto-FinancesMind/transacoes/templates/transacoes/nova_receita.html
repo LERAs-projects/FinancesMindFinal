@@ -25,75 +25,60 @@
                     <div class="primeira-coluna">
                         
                         <section class="sessao-primeira-coluna">
-                            <h3><b>Categoria</b></h3> 
-                            <select class="botao_categoria" name="categoria">
-                                {% for value, label in form.categoria.field.choices %}
-                                {% if value %}
-                                <option value="{{ value }}" {% if form.categoria.value == value %}selected{% endif %}>{{ label }}</option>
-                                {% endif %}
-                                {% endfor %}
-                            </select>
-                        <section class="sessao-primeira-coluna">
                             <h3><b>Lançamento*</b></h3>
                             <div class="lancamento">
-                                <input type="radio" name="tipo_lancamento" id="unico" value="unico" checked>
+                                <input type="radio" name="lancamento" id="unico" value="unico" checked>
                                 <label for="unico" class="botao">Único</label>
 
-                                <input type="radio" name="tipo_lancamento" id="recorrente" value="recorrente">
+                                <input type="radio" name="lancamento" id="recorrente" value="recorrente">
                                 <label for="recorrente" class="botao">Recorrente</label>
 
-                                <input type="radio" name="tipo_lancamento" id="parcelado" value="parcelado">
+                                <input type="radio" name="lancamento" id="parcelado" value="parcelado">
                                 <label for="parcelado" class="botao">Parcelado</label>
                                 
                             </div>
                         </section>
                         <section class="sessao-primeira-coluna">
                             <h3><b>Data</b></h3>
+
                             <div class="data-selecao">
-                                <input type="hidden" name="data" id="data-final" value="{{ today|date:'Y-m-d' }}">
-                                <input type="radio" name="atalho-data" id="hoje" data-valor="{{ today|date:'Y-m-d' }}" checked>
-                                <label for="hoje" class="botao">Hoje</label>
-
-                                <input type="radio" name="atalho-data" id="Ontem" data-valor="{{ yesterday|date:'Y-m-d' }}">
-                                <label for="Ontem" class="botao">Ontem</label>
-
-                                <input type="radio" name="atalho-data" id="outro">
-                                <label for="outro" id="label-bnt-outro">
-                                    <span id="texto-outro">Outro</span>
-                                    <span class="material-symbols-outlined">calendar_month</span>
-                                </label>
-                                <input type="date" id="datePicker">
+                                <input
+                                    type="date"
+                                    name="data"
+                                    id="data-final"
+                                    value="{{ today|date:'Y-m-d' }}"
+                                >
                             </div>
                         </section>
                     </div>
                     <div class="segunda-coluna">
                         <h3><b>Como você se sente com essa receita?</b></h3>
                         <section id="caras">
-                            <input type="radio" value="feliz" name="sentimento" id="feliz" checked>
+                            <input type="radio" value="feliz" name="emocao" id="feliz" checked>
                                 <label for="feliz" class="caras_sentimentos">
                                 <img src="{% static 'img/emojis/feliz.png' %}">
                                 <p>Feliz</p>
                                 </label>
                                 
-                            <input type="radio" value="triste" name="sentimento" id="triste">
+                            <input type="radio" value="triste" name="emocao" id="triste">
                                 <label for="triste" class="caras_sentimentos">
                                 <img src="{% static 'img/emojis/triste.png' %}"><p>Triste</p>
                                 </label>
                                 
                     
-                            <input type="radio" value="ansioso" name="sentimento" id="ansioso" >
+                            <input type="radio" value="ansioso" name="emocao" id="ansioso" >
                                 <label for="ansioso" class="caras_sentimentos">
                                 <img src="{% static 'img/emojis/ansioso.png' %}"><p>Ansioso</p>
                                 </label>
                                 
                             
-                            <input type="radio" value="estressado" name="sentimento" id="estressado">
+                            <input type="radio" value="estressado" name="emocao" id="estressado">
                                 <label for="estressado" class="caras_sentimentos">
                                 <img src="{% static 'img/emojis/irritado.png' %}"><p>Estressado</p>
                                 </label>
                                 
                             
-                            <input type="radio" value="normal" name="sentimento" id="normal">
+                            <input type="radio" value="normal" name="emocao" id="normal">
                                 <label for="normal" class="caras_sentimentos">
                                 <img src="{% static 'img/emojis/normal.png' %}"><p>Normal</p>
                                 </label>
@@ -102,7 +87,7 @@
 
                         <section class="descricao">
                             <h3><b>Descrição</b></h3>
-                            <textarea rows="10" cols="30" name="comment"></textarea>
+                            <textarea rows="10" cols="30" name="descricao"></textarea>
                         </section>
 
                     </div>
@@ -116,6 +101,7 @@
 {% endblock main %}
 
 {% block scripts %}
+    {{ block.super }}
     <script src="{% static 'usuario/js/transacao.js' %}" defer>
     </script>
 {% endblock scripts %}

@@ -200,7 +200,7 @@ function abrirHistorico(data) {
   const registro = registros[data];
 
   dataHistoricoElemento.innerText = formatarData(data);
-  textoHistorico.innerText = registro.texto || "";
+  textoHistorico.innerText = registro.texto;
 
   if (registro.emoji && registro.humor) {
     emojiHistorico.src = registro.emoji;
@@ -246,7 +246,7 @@ document.querySelector('.btn-salvar').addEventListener("click", () => {
 
     const sentimentoEl = document.querySelector('input[name="sentimento"]:checked');
     const causaEl = document.querySelector('input[name="causa[]"]:checked');
-    const descricao = document.querySelector("textarea").value;
+    const texto = document.querySelector("textarea").value;
 
     if (!sentimentoEl || !causaEl) {
         alert("Selecione um sentimento e uma causa.");
@@ -271,7 +271,7 @@ document.querySelector('.btn-salvar').addEventListener("click", () => {
             data: dataSelecionada,
             emocao: sentimentoEl.value,
             motivos: causaEl.value,
-            descricao: descricao
+            texto: texto
         },
 
         success: function(response) {
@@ -285,7 +285,7 @@ document.querySelector('.btn-salvar').addEventListener("click", () => {
             const imagemCausa = causa.querySelector("img").src;
 
             registros[dataSelecionada] = {
-                texto: descricao,
+                texto: texto,
                 emoji: window.DJANGO_CONFIG.staticURL + emojis[sentimento],
                 humor: sentimento,
                 causa: {

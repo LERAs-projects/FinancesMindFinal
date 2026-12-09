@@ -147,6 +147,7 @@
 {% endblock main %}
 
 {% block scripts %}
+    {{ block.super }}
     <script>
         window.DJANGO_CONFIG = {
             staticURL: "{% static '' %}",

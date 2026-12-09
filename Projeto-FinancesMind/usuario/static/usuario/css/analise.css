@@ -111,7 +111,11 @@ footer {
   height: 30rem;
   font-size: 1.2rem;
   margin-right: 1rem;
-  margin-top: 1rem;
+}
+
+/* altura de linha zero: o texto fica centrado exatamente sobre a linha de grade */
+.barras-y-axis span {
+  line-height: 0;
 }
 
 /* Área do gráfico */
@@ -131,20 +135,22 @@ footer {
   background: #ccc;
 }
 
-.barras-grid-line:nth-child(1) { top: 0rem; }
-.barras-grid-line:nth-child(2) { top: 3.75rem; }
-.barras-grid-line:nth-child(3) { top: 7.5rem; }
-.barras-grid-line:nth-child(4) { top: 11.25rem; }
-.barras-grid-line:nth-child(5) { top: 15rem; }
-.barras-grid-line:nth-child(6) { top: 18.75rem; }
-.barras-grid-line:nth-child(7) { top: 22.5rem; }
-.barras-grid-line:nth-child(8) { top: 26.25rem; }
-.barras-grid-line:nth-child(9) { top: 30rem; }
+/* em %, para acompanhar a altura da área em qualquer tamanho de tela */
+.barras-grid-line:nth-child(1) { top: 0%; }
+.barras-grid-line:nth-child(2) { top: 12.5%; }
+.barras-grid-line:nth-child(3) { top: 25%; }
+.barras-grid-line:nth-child(4) { top: 37.5%; }
+.barras-grid-line:nth-child(5) { top: 50%; }
+.barras-grid-line:nth-child(6) { top: 62.5%; }
+.barras-grid-line:nth-child(7) { top: 75%; }
+.barras-grid-line:nth-child(8) { top: 87.5%; }
+.barras-grid-line:nth-child(9) { top: 100%; }
 
 
 /* Barras */
 .barras-valores {
   position: absolute;
+  top: 0;
   bottom: 0;
   left: 4rem;
   display: flex;
@@ -156,15 +162,15 @@ footer {
   width: 4.5rem;
   border-radius: 0.4rem 0.4rem 0 0;
   position: relative;
+  animation: barra-cresce 0.8s ease-out;
 }
 
+/* a altura de cada barra é definida inline pelo template */
 .barras-bar.barras-receitas {
-  height: 25rem;
   background: #1f5a92;
 }
 
 .barras-bar.barras-despesas {
-  height: 17rem;
   background: #f4a300;
 }
 
@@ -172,6 +178,8 @@ footer {
 .barras-value {
   position: absolute;
   top: -2rem;
+  left: 50%;
+  transform: translateX(-50%);
   font-size: 1.2rem;
   white-space: nowrap;
 }
@@ -180,7 +188,9 @@ footer {
 .barras-x-label {
   position: absolute;
   bottom: -2.5rem;
-  left: 9rem;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
   font-size: 1.4rem;
   font-weight: 700;
 }
@@ -242,11 +252,7 @@ footer {
   border-radius: 50%;
   aspect-ratio: 1 / 1;
   flex-shrink: 0;
-  background: conic-gradient(
-    #8e2a6b 0% 50%,      /* Trabalho concursado 50% */
-    #2f8fbf 50% 85%,    /* Aluguel de casas 35% */
-    #f2a36b 85% 100%    /* Bolos caseiros 15% */
-  );
+  background: #e0e0e0; /* o template sobrescreve com o conic-gradient calculado */
   position: relative;
 }
 
@@ -279,13 +285,10 @@ footer {
 
 .receitas-dot {
   width: 1.2rem;
-  height: 12px;
+  height: 1.2rem;
+  flex-shrink: 0;
   border-radius: 50%;
 }
-
-.receitas-dot-purple { background: #8e2a6b; }
-.receitas-dot-blue   { background: #2f8fbf; }
-.receitas-dot-orange { background: #f2a36b; }
 
 
 
@@ -310,7 +313,7 @@ footer {
   margin-bottom: 2rem;
 }
 
-.despesas-content,.receitas-donut {
+.despesas-content {
   display: flex;
   align-items: center;
   gap: 4rem;
@@ -324,13 +327,7 @@ footer {
   border-radius: 50%;
   aspect-ratio: 1 / 1;
   flex-shrink: 0;
-  background: conic-gradient(
-    #8e2a6b 0% 40%,     /* Alimentação 40% */
-    #2f8fbf 40% 65%,   /* Transporte 25% */
-    #f2a36b 65% 79%,   /* Entretenimento 14% */
-    #c96a52 79% 90%,   /* Saúde 11% */
-    #6ee3e3 90% 100%   /* Outros 10% */
-  );
+  background: #e0e0e0; /* o template sobrescreve com o conic-gradient calculado */
   position: relative;
 }
 
@@ -363,14 +360,9 @@ footer {
 .despesas-dot {
   width: 1.2rem;
   height: 1.2rem;
+  flex-shrink: 0;
   border-radius: 50%;
 }
-
-.despesas-dot-alimentacao { background: #8e2a6b; }
-.despesas-dot-transporte  { background: #2f8fbf; }
-.despesas-dot-entretenimento { background: #f2a36b; }
-.despesas-dot-saude { background: #c96a52; }
-.despesas-dot-outros { background: #6ee3e3; }
 
 .top-despesas-wrapper {
   margin-left: 2rem;
@@ -411,6 +403,7 @@ footer {
   height: 100%;
   background: #3c9a55;
   border-radius: 0.2rem 0 0 0.2rem;
+  animation: progresso-cresce 0.8s ease-out;
 }
 
 
@@ -427,27 +420,9 @@ footer {
     margin-bottom: 3rem;
 }
 
-  .barras-grid-line:nth-child(1) { top: 0rem; }
-  .barras-grid-line:nth-child(2) { top: 3rem; }
-  .barras-grid-line:nth-child(3) { top: 6rem; }
-  .barras-grid-line:nth-child(4) { top: 9rem; }
-  .barras-grid-line:nth-child(5) { top: 12rem; }
-  .barras-grid-line:nth-child(6) { top: 15rem; }
-  .barras-grid-line:nth-child(7) { top: 18rem; }
-  .barras-grid-line:nth-child(8) { top: 21rem; }
-  .barras-grid-line:nth-child(9) { top: 24rem; }
-
   .barras-chart {
     display: flex;
     justify-content: center;
-  }
-
-  .barras-bar.barras-receitas {
-    height: 20rem;
-  }
-
-  .barras-bar.barras-despesas {
-    height: 14rem;
   }
 
   .despp{
@@ -530,17 +505,6 @@ footer {
     text-align: center;
     font-size: 2.4rem;
   }
-
-  .barras-grid-line:nth-child(1) { top: 0rem; }
-  .barras-grid-line:nth-child(2) { top: 3.25rem; }
-  .barras-grid-line:nth-child(3) { top: 6.5rem; }
-  .barras-grid-line:nth-child(4) { top: 9.75rem; }
-  .barras-grid-line:nth-child(5) { top: 13rem; }
-  .barras-grid-line:nth-child(6) { top: 16.25rem; }
-  .barras-grid-line:nth-child(7) { top: 19.5rem; }
-  .barras-grid-line:nth-child(8) { top: 22.75rem; }
-  .barras-grid-line:nth-child(9) { top: 26rem; }
-
 
   .painel {
     padding: 3rem 2rem;
@@ -668,7 +632,7 @@ footer {
   }
 
   .barras-y-axis {
-    height: 28rem;
+    height: 30rem;
   }
 
   .barras-valores {
@@ -711,5 +675,35 @@ footer {
   .despesas-donut::after {
     width: 11.5rem;
     height: 11.5rem;
+  }
+}
+
+
+/* ===============================
+  ESTADOS VAZIOS E ANIMAÇÕES
+   =============================== */
+.grafico-vazio {
+  font-size: 1.4rem;
+  color: var(--gray_color);
+}
+
+.barras-chart-container .grafico-vazio {
+  margin-top: 2rem;
+  text-align: center;
+}
+
+/* só a altura/largura final vem do template; aqui a animação parte do zero */
+@keyframes barra-cresce {
+  from { height: 0; }
+}
+
+@keyframes progresso-cresce {
+  from { width: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .barras-bar,
+  .top-despesas-progress {
+    animation: none;
   }
 }
