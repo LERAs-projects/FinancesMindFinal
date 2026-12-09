@@ -336,23 +336,42 @@ section.emocoes .flex {
     scale: 1.05;
 }
 
-.back-blue section blockquote.card + .coracao {
-    margin-top: 1rem;
-    color: var(--gray_color);
-    font-size: 1.8rem;
-}
 
-.back-blue section blockquote.card + .coracao:hover {
+/* Botão de curtir */
+.back-blue section .botao-curtir {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin-top: 1rem;
+    padding: 0.5rem;
+
+    background: transparent;
+    border: none;
     cursor: pointer;
 }
 
-.back-blue section blockquote.card + .curtido {
+.back-blue section .botao-curtir .coracao {
+    font-size: 2.4rem;
+    transition: all 0.3s ease;
+}
+
+.back-blue section .botao-curtir .nao-curtido {
+    color: var(--gray_color);
+    font-variation-settings: 'FILL' 0;
+}
+
+.back-blue section .botao-curtir .curtido {
     color: #B10101;
-    font-variation-settings:
-        'FILL' 1,
-        'wght' 400,
-        'GRAD' 0,
-        'opsz' 24;
+    font-variation-settings: 'FILL' 1;
+}
+
+.back-blue section .botao-curtir:hover .coracao {
+    transform: scale(1.2);
+}
+
+.back-blue section .botao-curtir:active .coracao {
+    transform: scale(0.9);
 }
 
 

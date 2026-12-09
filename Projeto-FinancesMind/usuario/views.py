@@ -63,6 +63,7 @@ def logout(request):
 @login_required
 def perfil_view(request):
     usuario = request.user
+    pins_curtidos = request.user.pins_curtidos.all()
 
     if request.method == "POST":
         qual_form = request.POST.get("form_name")
@@ -87,10 +88,5 @@ def perfil_view(request):
         "foto_form": fotoForm,
         "perfil_form": perfilForm,
         "usuario": usuario,
+        "pins_curtidos": pins_curtidos
     })
-
-
-# análise:
-@login_required
-def analise_view(request):
-    return render(request, "usuario/analise.html")

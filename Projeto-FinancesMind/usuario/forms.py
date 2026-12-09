@@ -1,7 +1,7 @@
 from django.contrib.auth.forms import UserChangeForm, UserCreationForm
 from django import forms
 
-from .models import Usuario, Analise
+from .models import Usuario
 
 
 # Para Admin:

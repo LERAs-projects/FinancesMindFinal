@@ -125,13 +125,28 @@
                 <div class="flex">
                     {% for dica in dicas %}
                         <div>
-                            <blockquote class="card shadow" cite="{{ dica.fontes }}">{{ dica.texto }}</blockquote>
-                            <span class="material-symbols-outlined coracao nao-curtido">favorite</span>
+                            <blockquote class="card shadow" cite="{{ dica.fontes }}">
+                                {{ dica.texto }}
+                            </blockquote>
+
+                            <form method="POST" action="{% url 'curtir_pin' dica.id %}">
+                                {% csrf_token %}
+
+                                <button type="submit" class="botao-curtir">
+                                    {% if dica.id in pins_curtidos_ids %}
+                                        <span class="material-symbols-outlined coracao curtido">
+                                            favorite
+                                        </span>
+                                    {% else %}
+                                        <span class="material-symbols-outlined coracao nao-curtido">
+                                            favorite
+                                        </span>
+                                    {% endif %}
+                                </button>
+                            </form>
                         </div>
                     {% empty %}
-                        <div>
-                            <p>Nenhuma dica foi cadastrada até agora</p>
-                        </div>
+                        <p>Nenhuma dica foi cadastrada até agora.</p>
                     {% endfor %}
                 </div>
 

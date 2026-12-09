@@ -28,7 +28,7 @@ class Usuario(AbstractUser):
         blank=True,
         upload_to="fotos_perfil/",
     )
-    pins_curtidos = models.ManyToManyField(Pin, blank=True)
+    pins_curtidos = models.ManyToManyField(Pin, blank=True, related_name="usuarios_que_curtiram")
 
     # password é herdado
 
@@ -59,26 +59,3 @@ class Usuario(AbstractUser):
     def get_short_name(self):
         return self.primeiro_nome
 
-
-class Analise(models.Model):
-    from transacoes.models import Despesa, Receita
-
-    TOTALDIAS_CHOICES = [
-        (7, "7 dias"),
-        (15, "15 dias"),
-        (30, "30 dias"),
-        (60, "60 dias"),
-        (90, "90 dias"),
-    ]
-
-    usuario = models.ForeignKey(
-        Usuario, on_delete=models.PROTECT, related_name="Analise"
-    )
-    data = models.DateField()
-    periodo_dias = models.IntegerField(choices=TOTALDIAS_CHOICES)
-    despesas = models.ManyToManyField(
-        Despesa,
-    )
-    receitas = models.ManyToManyField(
-        Receita,
-    )

@@ -42,113 +42,32 @@
         </section>
 
         <section>
-            <h3>Minha gaveta de pins </h3>
+            <h3>Minha gaveta de pins</h3>
+
             <div id="gaveta-pins" class="flex back-white shadow">
-                <div>
-                    <blockquote class="card shadow" cite="">
-                        Nada funciona se você se dedicar só as vezes
-                    </blockquote>
-                    <span class="material-symbols-outlined coracao nao-clicado">favorite</span>
-                </div>
-                <div>
-                    <blockquote class="card shadow" cite="">
-                        Nada funciona se você se dedicar só as vezes
-                    </blockquote>
-                    <span class="material-symbols-outlined coracao nao-clicado">favorite</span>
-                </div>
-                <div>
-                    <blockquote class="card shadow" cite="">
-                        Nada funciona se você se dedicar só as vezes
-                    </blockquote>
-                    <span class="material-symbols-outlined coracao nao-clicado">favorite</span>
-                </div>
-                <div>
-                    <blockquote class="card shadow" cite="">
-                        Nada funciona se você se dedicar só as vezes
-                    </blockquote>
-                    <span class="material-symbols-outlined coracao nao-clicado">favorite</span>
-                </div>
-        
-            </div>
-        </section>
 
-        <section class="analise-section">
-            <h3>Minhas análises</h3>
-            <div class="flex">
-                <form action="{% url 'usuario:realizar_analise' %}" method="post" class="periodo-dia-selecao tela-maior">
-                    {% csrf_token %}
-                    <fieldset>
-                        <legend class="leitor-de-tela-apenas">Selecione o período dos dias para a análise:</legend>
-                        <div class="back-white shadow">
-                            <div>
-                                <input type="radio" name="periodo_dias" id="item1-p-analise" value="7">
-                                <label for="item1-p-analise">7 dias</label>
-                            </div>
-                            <div>
-                                <input type="radio" name="periodo_dias" id="item2-p-analise" value="15" checked>
-                                <label for="item2-p-analise">15 dias</label>
-                            </div>
-                            <div>
-                                <input type="radio" name="periodo-analise" id="item3-p-analise" value="30">
-                                <label for="item3-p-analise">30 dias</label>
-                            </div>
-                            <div>
-                                <input type="radio" name="periodo-analise" id="item4-p-analise" value="60">
-                                <label for="item4-p-analise">60 dias</label>
-                            </div>
-                            <div>
-                                <input type="radio" name="periodo-analise" id="item5-p-analise" value="90">
-                                <label for="item5-p-analise">90 dias</label>
-                            </div>
-                        </div>
+                {% for pin in pins_curtidos %}
+                    <div>
+                        <blockquote class="card shadow" cite="{{ pin.fontes }}">
+                            {{ pin.texto }}
+                        </blockquote>
 
-                        <a href="{% url 'usuario:analise' %}" class="btn">Realizar Análise</a>
-                    </fieldset>
-                </form>
-                
-                <div class="back-white shadow container-analise">
-                    <div class="flex">
-                        <a href="{% url 'usuario:analise' %}">
-                            <div class="analise-card shadow">                                    
-                                <figure class="image">
-                                    <span class="material-symbols-outlined">sentiment_satisfied</span>
-                                </figure>
-                                <div>
-                                    <span>Minha análise de <br><b class="title-2">10/02</b></span>
-                                </div>
-                                <span class="material-symbols-outlined seta-card">arrow_outward</span>
-                            </div>
-                        </a>
-                        <a href="{% url 'usuario:analise' %}">
-                            <div class="analise-card shadow">
-                                <figure class="image">
-                                    <span class="material-symbols-outlined">sentiment_satisfied</span>
-                                </figure>
-                                <div>
-                                    <span>Minha análise de <br><b class="title-2">10/02</b></span>
-                                </div>
-                                <span class="material-symbols-outlined seta-card">arrow_outward</span>
-                            </div>
-                        </a>
-                        <a href="{% url 'usuario:analise' %}">
-                            <div class="analise-card shadow">
-                                <figure class="image">
-                                    <span class="material-symbols-outlined">sentiment_satisfied</span>
-                                </figure>
-                                <div>
-                                    <span>Minha análise de <br><b class="title-2">10/02</b></span>
-                                </div>
-                                <span class="material-symbols-outlined seta-card">arrow_outward</span>
-                            </div>
-                        </a>
+                        <form method="POST" action="{% url 'curtir_pin' pin.id %}">
+                            {% csrf_token %}
+
+                            <button type="submit" class="botao-curtir">
+                                <span class="material-symbols-outlined coracao curtido">
+                                    favorite
+                                </span>
+                            </button>
+                        </form>
                     </div>
-                    <div class="setas">
-                        <span class="material-symbols-outlined left-arrow">arrow_outward</span>
-                        <span class="material-symbols-outlined right-arrow">arrow_outward</span>
-                    </div>
-                </div>
-            </div>
 
+                {% empty %}
+                    <p>Você ainda não curtiu nenhum pin.</p>
+                {% endfor %}
+
+            </div>
         </section>
     </div>
 
