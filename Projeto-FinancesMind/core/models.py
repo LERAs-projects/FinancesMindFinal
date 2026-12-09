@@ -13,6 +13,7 @@ class Video(models.Model):
     capa = models.ImageField(null=True, blank=True)
     titulo = models.CharField(max_length=200)
     canal = models.CharField(max_length=150)
+    link = models.CharField(max_length=200, default='')
 
     def __str__(self):
         return self.titulo + " --- " + self.canal

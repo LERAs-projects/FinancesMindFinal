@@ -201,10 +201,10 @@ b {
 .sessao-primeira-coluna {
     margin-bottom: 2.8rem;
     margin-right: 50px;
-    
-    input {
-        display: none;
-    }
+}
+
+.sessao-primeira-coluna input[type="radio"] {
+    display: none;
 }
 
 /* lançamento, frequencia */
@@ -242,34 +242,6 @@ b {
 
 /* dia data  */
 
-.data-selecao{
-    display: flex;
-    flex-wrap: nowrap;
-    label{
-        padding: 10px;
-        border: 2px solid #0000006b;
-        border-radius: 10px;
-        background-color: white;
-        color:#000000b7;
-        margin-right: 20px;
-        margin-bottom: 10px;
-        font-size: 12px;
-    }
-
-    span {
-        color: #000000a8;
-        font-size: 12px;
-    }
-    .material-symbols-outlined {
-        scale: 1.5;
-        padding: 0px;
-        margin-left: 10px;
-
-        
-    }
-
-}
-
 .data-selecao input:checked + label {
     background: #1f5ea8;
     color: white;
@@ -297,25 +269,30 @@ b {
     align-items: center;
 }
 
-#datePicker {
-    display: block;
-    position: absolute;
-    top: 30%;           /* abaixo do botão */
-    left: 35%;
-    transform: translateX(-50%);
-    transform: translateY(-50%);
-
-    padding: 8px;
-    border-radius: 8px;
-    border: 1px solid #1E5A8F;
-
-    background-color: #ffffff;
-    color: #1E5A8F;
-
-    opacity: 0;
-    pointer-events: none;
-
+.data-selecao {
+    display: flex;
+    align-items: center;
 }
+
+.data-selecao input[type="date"] {
+    width: 188px;
+    height: 43px;
+    padding: 0 12px;
+    border-radius: 12px;
+    background-color: #1E5A8F;
+    color: white;
+    border: none;
+    font-family: "Inter", sans-serif;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.data-selecao input[type="date"]::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+    filter: invert(1);
+}
+
 /* segunda coluna  */
 .segunda-coluna {
     max-width: 400px;

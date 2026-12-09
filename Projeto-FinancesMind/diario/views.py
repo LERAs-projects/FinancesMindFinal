@@ -3,12 +3,15 @@ from .forms import RegistroEmocao
 from .models import Diario
 from django.utils.dateparse import parse_date
 from django.http import JsonResponse
+from django.contrib.auth.decorators import login_required
 
+@login_required
 def diario_view(request):
     return render(request, 'diario/diario.html')
 
+@login_required
 def listar_registros(request):
-    registros = Diario.objects.all()
+    registros = Diario.objects.filter(usuario=request.user)
 
     dados = []
 
@@ -22,12 +25,13 @@ def listar_registros(request):
 
     return JsonResponse(dados, safe=False)
 
+@login_required
 def registrar_emocao(request, data):
     data = parse_date(data)
     
     if request.method == 'POST':
 
-        if Diario.objects.filter(data=data).exists():
+        if Diario.objects.filter(usuario=request.user, data=data).exists():
             return JsonResponse({
                 'erro': 'Já existe um registro para esta data.'
             }, status=400)
@@ -36,6 +40,7 @@ def registrar_emocao(request, data):
         if form.is_valid():
             registro = form.save(commit=False)
             registro.data = data
+            registro.usuario = request.user
             registro.save()
 
             return JsonResponse({

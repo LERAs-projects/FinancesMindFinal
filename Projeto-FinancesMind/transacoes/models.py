@@ -2,6 +2,7 @@ from django.db import models
 from usuario.models import Usuario
 from django.core.validators import MinValueValidator
 from decimal import Decimal
+from django.conf import settings
 
 EMOCOES_CHOICES = [
     ('ansioso','Ansioso'),
@@ -20,12 +21,26 @@ LANCAMENTO_CHOICES = [
     ("unico", "Único"),
 ]
 
+CATEGORIA_CHOICES = [
+    ("alimentacao", "Alimentação"),
+    ("moradia", "Moradia"),
+    ("transporte", "Transporte"),
+    ("saude", "Saúde"),
+    ("educacao", "Educação"),
+    ("lazer", "Lazer"),
+    ("vestuario", "Vestuário"),
+    ("contas", "Contas (água, luz, internet)"),
+    ("compras", "Compras"),
+    ("higiene", "Higiene pessoal"),
+    ("impostos", "Impostos e taxas"),
+    ("dividas", "Dívidas e empréstimos"),
+    ("animais", "Animais de estimação"),
+    ("outros", "Outros"),
+]
+
 
 class Transacao(models.Model):
 
-    usuario = models.ForeignKey(
-        Usuario, on_delete=models.CASCADE, related_name="%(class)ss"
-    )
     valor = models.DecimalField(
         max_digits=12, decimal_places=2, validators=[MinValueValidator(Decimal("0.01"))],
         default=0
@@ -42,7 +57,11 @@ class Transacao(models.Model):
 
 
 class Receita(Transacao):
-    pass
+    usuario = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name='receita'
+    )
 
 
 class Despesa(Transacao):
@@ -64,4 +83,9 @@ class Despesa(Transacao):
         ("outros", "Outros"),
     ]
 
+    usuario = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name='despesa'
+    )
     categoria = models.CharField(max_length=20, choices=CATEGORIA_CHOICES)
