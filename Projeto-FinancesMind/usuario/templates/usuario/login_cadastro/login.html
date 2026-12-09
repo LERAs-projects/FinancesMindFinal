@@ -14,7 +14,19 @@
                 {% csrf_token %}
                 <fieldset>
                     <legend><h1 class="title">Entrar</h1></legend>
-                    <div class="text-danger">{{ form.non_fields_errors }}</div>
+                    {% if messages %}
+                        {% for message in messages %}
+                            {% if message.tags == "error" %}
+                                <div class="message text-danger">
+                                    {{ message }}
+                                </div>
+                            {% else %}
+                                <div class="message text-{{ message.tags }}">
+                                    {{ message }}
+                                </div>
+                            {% endif %}
+                        {% endfor %}
+                    {% endif %}
                     <div>
                         <label for="{{ form.email.id_for_label }}">Email:</label>
                         <input type="email" name="email" id="{{ form.email.id_for_label }}" required>

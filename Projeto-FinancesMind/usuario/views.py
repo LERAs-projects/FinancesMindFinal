@@ -43,7 +43,7 @@ def login_account(request):
             if usuario is not None:
                 login(request, usuario)
                 return redirect("home")
-            form.add_error(None, "Usuário ou senha inválidos.")
+            messages.error(request, "Usuário ou senha inválidos.")
     else:
         form = LoginForm()
     return render(request, "usuario/login_cadastro/login.html", {
