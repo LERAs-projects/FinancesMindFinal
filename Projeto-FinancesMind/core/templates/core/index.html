@@ -14,7 +14,7 @@
             <section class="back-white shadow saldo-atual-secao">
                 <div class="line-flex ">
                     <h2 class="title-2">Saldo atual</h2>
-                    <p class="title-2">R$ 75.000,00</p>
+                    <p class="title-2">R$ {{ request.user.saldo }}</p>
                 </div>
                 <div class="line-flex">
                     <a href="historico.html">
@@ -123,25 +123,16 @@
             <section class="">
                 <h2 class="title-2">Dicas para você</h2>
                 <div class="flex">
-                    <div>
-                        <blockquote class="card shadow" cite="">Nada funciona se você se dedicar só as vezes</blockquote>
-                        <span class="material-symbols-outlined coracao nao-curtido">favorite</span>
-                    </div>
-                    
-                    <div>
-                        <blockquote class="card shadow" cite="">Nada funciona se você se dedicar só as vezes</blockquote>
-                        <span class="material-symbols-outlined coracao nao-curtido">favorite</span>
-                    </div>
-                    
-                    <div>
-                        <blockquote class="card shadow" cite="">Nada funciona se você se dedicar só as vezes</blockquote>
-                        <span class="material-symbols-outlined coracao nao-curtido">favorite</span>
-                    </div>
-
-                    <div>
-                        <blockquote class="card shadow" cite="">Nada funciona se você se dedicar só as vezes</blockquote>
-                        <span class="material-symbols-outlined coracao nao-curtido">favorite</span>
-                    </div>
+                    {% for dica in dicas %}
+                        <div>
+                            <blockquote class="card shadow" cite="{{ dica.fontes }}">{{ dica.texto }}</blockquote>
+                            <span class="material-symbols-outlined coracao nao-curtido">favorite</span>
+                        </div>
+                    {% empty %}
+                        <div>
+                            <p>Nenhuma dica foi cadastrada até agora</p>
+                        </div>
+                    {% endfor %}
                 </div>
 
             </section>
@@ -150,55 +141,21 @@
             <section class="videos-about">
                 <h2 class="title-2">Vídeos que irão te ajudar</h2>
                 <div class="grid">
-                    <a href="https://www.youtube.com/watch?v=FHsKk39C3o8&t=2s" target="_blank" hreflang="pt-br" rel="external">
-                        <div class="card-video">
-                            <img src="{% static 'core/img/capa-video.png' %}" alt="Capa do vídeo">
-                            <div class="info-video">
-                                <p class="title-video">Aulão OLITEF</p>
-                                <small class="canal-video">OLITEF</small>
+                    {% for video in videos %}
+                        <a href="{{ video.link }}" target="_blank" hreflang="pt-br" rel="external">
+                            <div class="card-video">
+                                <img src="{% if video.capa %} {{ video.capa.url }} {% else %} {% static 'core/img/capa-video.png' %} {% endif %}" alt="Capa do vídeo">
+                                <div class="info-video">
+                                    <p class="title-video">{{ video.titulo }}</p>
+                                    <small class="canal-video">{{ video.canal }}</small>
+                                </div>
                             </div>
+                        </a>
+                    {% empty %}
+                        <div>
+                            <p>Nenhum vídeo foi cadastrado até agora</p>
                         </div>
-                    </a>
-
-                    <a href="https://www.youtube.com/watch?v=FHsKk39C3o8&t=2s" target="_blank" hreflang="pt-br" rel="external">
-                        <div class="card-video">
-                            <img src="{% static 'core/img/capa-video.png' %}" alt="Capa do vídeo">
-                            <div class="info-video">
-                                <p class="title-video">Aulão OLITEF</p>
-                                <small class="canal-video">OLITEF</small>
-                            </div>
-                        </div>
-                    </a>
-
-                    <a href="https://www.youtube.com/watch?v=FHsKk39C3o8&t=2s" target="_blank" hreflang="pt-br" rel="external">
-                        <div class="card-video">
-                            <img src="{% static 'core/img/capa-video.png' %}" alt="Capa do vídeo">
-                            <div class="info-video">
-                                <p class="title-video">Aulão OLITEF</p>
-                                <small class="canal-video">OLITEF</small>
-                            </div>
-                        </div>
-                    </a>
-
-                    <a href="https://www.youtube.com/watch?v=FHsKk39C3o8&t=2s" target="_blank" hreflang="pt-br" rel="external">
-                        <div class="card-video">
-                            <img src="{% static 'core/img/capa-video.png' %}" alt="Capa do vídeo">
-                            <div class="info-video">
-                                <p class="title-video">Aulão OLITEF</p>
-                                <small class="canal-video">OLITEF</small>
-                            </div>
-                        </div>
-                    </a>
-
-                    <a href="https://www.youtube.com/watch?v=FHsKk39C3o8&t=2s" target="_blank" hreflang="pt-br" rel="external">
-                        <div class="card-video">
-                            <img src="{% static 'core/img/capa-video.png' %}" alt="Capa do vídeo">
-                            <div class="info-video">
-                                <p class="title-video">Aulão OLITEF</p>
-                                <small class="canal-video">OLITEF</small>
-                            </div>
-                        </div>
-                    </a>
+                    {% endfor %}
                 </div>
             </section>
         </div>

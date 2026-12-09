@@ -9,8 +9,9 @@
             <h1>Finances Mind</h1>
         </div>
         <div class="visual">
-            <p><b>Olá, Eduarda</b></p>
-            <a href="{% url 'usuario:perfil' %}"><img src="{% static 'usuario/img/profile_icon.jpg' %}" class="img" alt="" width="40px"></a>
+            <p><b>Olá, {{ request.user.primeiro_nome }}</b></p>
+            <a href="{% url 'usuario:perfil' %}"><img class="img" src="{% if request.user.foto %} {{ request.user.foto.url }} {% else %} {% static 'usuario/img/profile_icon.jpg' %} {% endif %}" 
+            alt="Foto de perfil" width="40px"></a>
         </div>
     </header>
     <nav class="navegacao">
@@ -37,7 +38,8 @@
         <ul>
             <li>
                 <div class="visual">
-                    <a href="{% url 'usuario:perfil' %}"><img src="{% static 'usuario/img/profile_icon.jpg' %}" class="img" alt="perfil" width="30px"></a>
+                    <a href="{% url 'usuario:perfil' %}"><img class="img" src="{% if request.user.foto %} {{ request.user.foto.url }} {% else %} {% static 'usuario/img/profile_icon.jpg' %} {% endif %}" 
+            alt="Foto de perfil" width="30px"></a>
                     <p>Perfil</p>
                 </div>
             </li>
@@ -59,12 +61,7 @@
                     <span>Transações</span>
                 </a>
             </li>
-            <!-- <li>
-                <a id="menu-icon" href="">
-                    <span class="material-symbols-outlined">chat</span>
-                    <span>Chat</span>
-                </a>
-            </li>   -->
+
             <li>
                 <a id="menu-icon" href="{% url 'usuario:logout' %}">
                     <span class="material-symbols-outlined">logout</span>
