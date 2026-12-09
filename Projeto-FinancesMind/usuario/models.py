@@ -2,10 +2,16 @@ from django.contrib.auth.models import AbstractUser
 from django.db import models
 from django.db.models.functions import Lower
 from .managers import UsuarioManager
+from datetime import date
+from django.core.exceptions import ValidationError
 
 from core.models import Pin
 from .managers import UsuarioManager
 
+def idade_min_12(value):
+    limite = date.today().replace(year=date.today().year - 12)
+    if value > limite:
+        raise ValidationError("A idade mínima é de 12 anos")
 
 class Usuario(AbstractUser):
     username = None
@@ -14,7 +20,7 @@ class Usuario(AbstractUser):
 
     nome = models.CharField(max_length=80, null=False, blank=False)
     email = models.EmailField(null=False, blank=False)
-    data_nascimento = models.DateField(null=False, blank=False)
+    data_nascimento = models.DateField(null=False, blank=False, validators=[idade_min_12])
     saldo = models.DecimalField(
         max_digits=17, decimal_places=2, null=False, blank=False, default=0
     )
