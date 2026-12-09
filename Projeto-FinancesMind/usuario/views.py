@@ -46,18 +46,13 @@ def login_account(request):
             form.add_error(None, "Usuário ou senha inválidos.")
     else:
         form = LoginForm()
-    return render(
-        request,
-        "usuario/login_cadastro/login.html",
-        {
-            "form": form,
-        },
-    )
+    return render(request, "usuario/login_cadastro/login.html", {
+        "form": form,
+    })
 
 
 def resetPassword(request):
     return render(request, "usuario/login_cadastro/reset_password.html")
-
 
 @login_required
 def logout(request):
@@ -77,26 +72,22 @@ def perfil_view(request):
                 fotoForm.save()
                 return redirect("usuario:perfil")
             messages.error(request, fotoForm.errors["foto"])
-
+        
         elif qual_form == "perfil":
             perfilForm = AlterarPerfilForm(request.POST, instance=usuario)
             if perfilForm.is_valid:
                 perfilForm.save()
             return redirect("usuario:perfil")
-
+                
     else:
         perfilForm = AlterarPerfilForm(instance=usuario)
         fotoForm = AlterarFotoForm(instance=usuario)
 
-    return render(
-        request,
-        "usuario/perfil.html",
-        {
-            "foto_form": fotoForm,
-            "perfil_form": perfilForm,
-            "usuario": usuario,
-        },
-    )
+    return render(request, "usuario/perfil.html", {
+        "foto_form": fotoForm,
+        "perfil_form": perfilForm,
+        "usuario": usuario,
+    })
 
 
 # análise:

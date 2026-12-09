@@ -75,28 +75,29 @@
         <section class="analise-section">
             <h3>Minhas análises</h3>
             <div class="flex">
-                <form action="" method="get" class="periodo-dia-selecao tela-maior">
+                <form action="{% url 'usuario:realizar_analise' %}" method="post" class="periodo-dia-selecao tela-maior">
+                    {% csrf_token %}
                     <fieldset>
                         <legend class="leitor-de-tela-apenas">Selecione o período dos dias para a análise:</legend>
                         <div class="back-white shadow">
                             <div>
-                                <input type="radio" name="periodo-analise" id="item1-p-analise" value="7-dias">
+                                <input type="radio" name="periodo_dias" id="item1-p-analise" value="7">
                                 <label for="item1-p-analise">7 dias</label>
                             </div>
                             <div>
-                                <input type="radio" name="periodo-analise" id="item2-p-analise" value="15-dias" checked>
+                                <input type="radio" name="periodo_dias" id="item2-p-analise" value="15" checked>
                                 <label for="item2-p-analise">15 dias</label>
                             </div>
                             <div>
-                                <input type="radio" name="periodo-analise" id="item3-p-analise" value="30-dias">
+                                <input type="radio" name="periodo-analise" id="item3-p-analise" value="30">
                                 <label for="item3-p-analise">30 dias</label>
                             </div>
                             <div>
-                                <input type="radio" name="periodo-analise" id="item4-p-analise" value="60-dias">
+                                <input type="radio" name="periodo-analise" id="item4-p-analise" value="60">
                                 <label for="item4-p-analise">60 dias</label>
                             </div>
                             <div>
-                                <input type="radio" name="periodo-analise" id="item5-p-analise" value="90-dias">
+                                <input type="radio" name="periodo-analise" id="item5-p-analise" value="90">
                                 <label for="item5-p-analise">90 dias</label>
                             </div>
                         </div>
@@ -194,101 +195,6 @@
 {% endblock main %}
 
 {% block scripts %}
-<script defer>
-// nav e header
-
-let menu = document.querySelector('.menu-symbol')
-let nav = document.querySelector('.nav-hidden')
-let smallScreen = document.querySelector('.small-screen')
-let close = document.querySelector('.close')
-
-menu.addEventListener('click', () => {
-    if (nav.getAttribute('class') == 'nav-hidden') {
-        nav.classList.add('nav-active')
-        nav.classList.remove('nav-hidden')
-    } else {
-        nav.classList.remove('nav-active')
-        nav.classList.add('nav-hidden')
-    }
-})
-
-close.addEventListener('click', () => {
-if (nav.getAttribute('class') == 'nav-active') {
-    nav.classList.remove('nav-active')
-    nav.classList.add('nav-hidden')
-}
-
-})
-
-// botao flutuante
-
-function openButton() {
-let containerButtons = document.getElementById('buttons')
-let addTransiction = document.querySelector('.add-transaction')
-const main = document.getElementById('content')
-
-if (containerButtons.getAttribute('class') === 'open') {
-    containerButtons.classList.remove('open')
-    containerButtons.classList.add('buttons')
-    addTransiction.id = 'add-transaction'
-} else {
-    containerButtons.classList.remove('buttons')
-    containerButtons.classList.add('open')
-    addTransiction.id = 'open-buttons'
-}
-
-
-main.addEventListener('click', (e) => {
-    console.log(e.target)
-    if ((main.contains(e.target) || e.target == main) && addTransiction.id == 'open-buttons') {
-    containerButtons.classList.remove('open')
-    containerButtons.classList.add('buttons')
-    addTransiction.id = 'add-transaction'
-    }
-})
-}
-document.addEventListener("DOMContentLoaded", () => {
-    // painel de edição do perfil
-    const btnEditarPerfil = document.getElementById("btn-edit-perfil");
-    const editPerfil = document.getElementById("edit-perfil");
-    const closeEdit = editPerfil.querySelector(".close");
-    const btnVoltar = document.getElementById("btn-voltar");
-
-    const abrir = () => {
-        editPerfil.classList.add("show-edit");
-        editPerfil.classList.remove("hidden-edit");
-    };
-    const fechar = () => {
-        editPerfil.classList.remove("show-edit");
-        editPerfil.classList.add("hidden-edit");
-    };
-
-    btnEditarPerfil.addEventListener("click", (e) => {
-        e.stopPropagation();           // evita que este mesmo clique feche o painel logo em seguida
-        abrir();
-    });
-    closeEdit.addEventListener("click", fechar);
-    btnVoltar.addEventListener("click", fechar);
-    document.addEventListener("click", (e) => {      // clique fora do painel fecha
-        if (editPerfil.classList.contains("show-edit") && !editPerfil.contains(e.target)) {
-            fechar();
-        }
-    });
-
-    // foto de perfil
-    const inputFoto = document.getElementById("input-foto");
-    const btnFoto = document.getElementById("btn-edit-foto");
-    const fotos = document.querySelectorAll(".foto-usuario");
-
-    if (inputFoto && btnFoto) {
-        btnFoto.addEventListener("click", () => inputFoto.click());   // abre o seletor
-        inputFoto.addEventListener("change", () => {
-            const arquivo = inputFoto.files[0];
-            if (!arquivo) return;                                      // aqui o return está dentro de função
-            fotos.forEach((img) => { img.src = URL.createObjectURL(arquivo); });
-            inputFoto.form.submit();
-        });
-    }
-});
+<script src="{% static 'usuario/js/perfil.js' %}" defer>
 </script>
 {% endblock scripts %}
