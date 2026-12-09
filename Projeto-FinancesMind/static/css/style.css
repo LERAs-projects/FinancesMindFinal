@@ -251,6 +251,16 @@ body:has(#open-buttons)::before {
     pointer-events: none;
 }
 
+.errorlist {
+    color: darkred;
+    background-color: white;
+    padding: 2px 5px;
+    border-radius: 10px;
+    list-style: none;
+    margin-top: 5px;
+    width: fit-content;
+}
+
 @keyframes menuSlide {
     from {
         transform: translateX(-100%);
