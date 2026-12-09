@@ -41,28 +41,67 @@ const meses = [
 ];
 
 // ====================
-// REGISTROS (exemplo)
+// REGISTROS 
 // ====================
-const registros = {
-  "2026-11-01": {
-    texto: "Neste dia me senti triste pois eu não consegui realizar minhas atividades básicas por falta de motivação",
-    emoji: window.DJANGO_CONFIG.staticURL + "/img/emojis/triste.png",
-    humor: "triste",
-    causa: {
-    texto: "Trabalho",
-    imagem: window.DJANGO_CONFIG.staticURL + "/img/trabalho.png"
-  }
-  },
-  "2026-11-03": {
-    texto: "Neste dia me senti animada pois vou sair com meus amigos",
-    emoji: window.DJANGO_CONFIG.staticURL + "/img/emojis/feliz.png",
-    humor: "feliz",
-    causa: {
-    texto: "Amigos",
-    imagem: window.DJANGO_CONFIG.staticURL + "/img/amigo.png"
-    }
-  }
+
+const emojis = {
+    feliz: "img/emojis/feliz.png",
+    triste: "img/emojis/triste.png",
+    ansioso: "img/emojis/ansioso.png",
+    estressado: "img/emojis/irritado.png",
+    normal: "img/emojis/normal.png"
 };
+
+const imagensCausas = {
+    amigos: "img/amigos.png",
+    coracao: "img/coracao.png",
+    escola: "img/escola.png",
+    familia: "img/familia.png",
+    financas: "img/financas.png",
+    imagem: "img/imagem.png",
+    redes: "img/redes.png",
+    trabalho: "img/trabalho.png"
+};
+
+let registros = {};
+
+function carregarRegistros() {
+    $.ajax({
+        type: "GET",
+        url: "/diario/listar-registros/",
+
+        success: function(dados) {
+            registros = {};
+
+            dados.forEach(registro => {
+                const caminhoEmoji = emojis[registro.emocao];
+
+                if (!caminhoEmoji) return;
+
+                const caminhoCausa = imagensCausas[registro.motivos];
+
+                registros[registro.data] = {
+                    emoji: window.DJANGO_CONFIG.staticURL + caminhoEmoji,
+                    humor: registro.emocao,
+                    texto: registro.texto,
+                    causa: {
+                        texto: registro.motivos,
+                        imagem: caminhoCausa
+                        ? window.DJANGO_CONFIG.staticURL + caminhoCausa
+                        : null
+                    }
+                };
+            });
+
+            renderizarCalendario();
+        },
+        error: function(xhr) {
+            console.error("Erro ao carregar registros:", xhr.responseText);
+        }
+    });
+}
+
+carregarRegistros();
 
 // ====================
 // RENDERIZAR CALENDÁRIO
@@ -161,7 +200,7 @@ function abrirHistorico(data) {
   const registro = registros[data];
 
   dataHistoricoElemento.innerText = formatarData(data);
-  textoHistorico.innerText = registro.texto;
+  textoHistorico.innerText = registro.texto || "";
 
   if (registro.emoji && registro.humor) {
     emojiHistorico.src = registro.emoji;
@@ -175,7 +214,6 @@ function abrirHistorico(data) {
     textoHumor.style.display = "none";
   }
 
-    // ✅ CAUSA (ERA ISSO QUE FALTAVA)
   if (registro.causa) {
     causaImgHistorico.src = registro.causa.imagem;
     causaImgHistorico.alt = registro.causa.texto;
@@ -187,22 +225,87 @@ function abrirHistorico(data) {
   }
 }
 
-
 // ====================
 // CLICK NOS DIAS
 // ====================
 diasElemento.addEventListener("click", (event) => {
-  const dia = event.target;
+  const dia = event.target.closest("li");
 
-  if (dia.tagName !== "LI" || dia.classList.contains("inactive")) return;
+  if (!dia || dia.classList.contains("inactive")) return;
 
-  const data = dia.dataset.data;
+  dataSelecionada = dia.dataset.data;
 
-  if (registros[data]) {
-    abrirHistorico(data); //  dia com registro
+  if (registros[dataSelecionada]) {
+    abrirHistorico(dataSelecionada); //  dia com registro
   } else {
-    abrirRegistro(data); //  dia sem registro
+    abrirRegistro(dataSelecionada); //  dia sem registro
   }
+});
+
+document.querySelector('.btn-salvar').addEventListener("click", () => {
+
+    const sentimentoEl = document.querySelector('input[name="sentimento"]:checked');
+    const causaEl = document.querySelector('input[name="causa[]"]:checked');
+    const descricao = document.querySelector("textarea").value;
+
+    if (!sentimentoEl || !causaEl) {
+        alert("Selecione um sentimento e uma causa.");
+        return;
+    }
+
+    if (!dataSelecionada) {
+        alert("Selecione uma data.");
+        return;
+    }
+
+    $.ajax({
+        type: "POST",
+
+        url: window.DJANGO_CONFIG.registroUrl.replace(
+            "2000-01-01",
+            dataSelecionada
+        ),
+
+        data: {
+            csrfmiddlewaretoken: window.CSRF_TOKEN,
+            data: dataSelecionada,
+            emocao: sentimentoEl.value,
+            motivos: causaEl.value,
+            descricao: descricao
+        },
+
+        success: function(response) {
+
+            console.log("Sucesso:", response);
+
+            const sentimento = sentimentoEl.value;
+            const causa = causaEl.closest("label");
+
+            const textoCausa = causa.querySelector("p").innerText;
+            const imagemCausa = causa.querySelector("img").src;
+
+            registros[dataSelecionada] = {
+                texto: descricao,
+                emoji: window.DJANGO_CONFIG.staticURL + emojis[sentimento],
+                humor: sentimento,
+                causa: {
+                    texto: textoCausa,
+                    imagem: imagemCausa
+                }
+            };
+
+            carregarRegistros();
+
+            registroLateral.classList.remove("aberto");
+
+            alert("Registro salvo com sucesso!");
+        },
+
+        error: function(xhr) {
+            console.error("Erro:", xhr.status, xhr.responseText);
+            alert("Não foi possível salvar o registro.");
+        }
+    });
 });
 
 // ====================
@@ -224,3 +327,4 @@ fecharRegistro.addEventListener("click", () => {
 fecharHistorico.addEventListener("click", () => {
   historicoLateral.classList.remove("aberto");
 });
+
