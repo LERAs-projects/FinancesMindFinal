@@ -1,0 +1,158 @@
+{% extends "base.html" %}
+{% load static %}
+    
+{% block title %}Diário{% endblock title %}
+
+{% block extralink %}
+    <link rel="stylesheet" href="{% static 'diario/css/diario.css' %}">
+{% endblock extralink %}
+
+{% block main %}
+
+    <div class="diario-container" >
+        <h2 class="titulo-diario">Meu diário</h2>
+
+        <div class="wrapper">
+            <div class="cabecalho_calandario">
+                <p class="data_atual"></p>
+                <div class="icones">
+                <span id="prev" class="material-symbols-rounded">chevron_left</span>
+                <span id="next" class="material-symbols-rounded">chevron_right</span>
+                </div>
+            </div>
+
+            <div class="calendario">
+                <ul class="semanas">
+                    <li>Dom</li>
+                    <li>Seg</li>
+                    <li>Ter</li>
+                    <li>Qua</li>
+                    <li>Qui</li>
+                    <li>Sex</li>
+                    <li>Sab</li>
+                </ul>
+
+                <ul class="dias"></ul>
+            </div>
+        </div>
+            <button class="btn-registrar">Fazer registro diário</button>
+    </div>
+
+    <div class="registro-lateral fechado">
+    <div class="registro-conteudo">
+        <span class="material-symbols-outlined fechar-registro">close</span>
+
+        <form method="post">
+            <p class="data-registro"></p>
+            <p>Como você se sente hoje?</p>
+
+            <section id="caras" class="selecionar-emocao">
+                <label for="feliz" class="caras_sentimentos opcao-emocao">
+                <input type="radio" value="feliz" name="sentimento" id="feliz" checked>
+                <img class="emocao" src="{% static 'img/emojis/feliz.png' %}" style="width: 35px;">
+                </label>
+                
+                <label for="triste" class="caras_sentimentos opcao-emocao">
+                <input type="radio" value="triste" name="sentimento" id="triste">
+                <img class="emocao" src="{% static 'img/emojis/triste.png' %}" style="width: 35px;">
+                </label>
+                
+                <label for="ansioso" class="caras_sentimentos opcao-emocao">
+                <input type="radio" value="ansioso" name="sentimento" id="ansioso" >
+                <img class="emocao" src="{% static 'img/emojis/ansioso.png' %}" style="width: 35px;">
+                </label>
+                
+            
+                <label for="estressado" class="caras_sentimentos opcao-emocao">
+                <input type="radio" value="estressado" name="sentimento" id="estressado">
+                <img class="emocao" src="{% static 'img/emojis/irritado.png' %}" style="width: 35px;">
+                </label>
+                
+                <label for="normal" class="caras_sentimentos opcao-emocao">
+                <input type="radio" value="normal" name="sentimento" id="normal">
+                <img class="emocao" src="{% static 'img/emojis/normal.png' %}" style="width: 35px;">
+                </label>
+    
+            </section>
+
+            <p>O que acha que está fazendo você se sentir assim?</p>
+            <section id="caras" class="selecionar-causa">
+
+                <label for="trabalho" class="causa-opcao">
+                <input type="radio" value="trabalho" name="causa[]" id="trabalho" checked>
+                <img src="{% static 'img/trabalho.png' %}">
+                <p>Trabalho</p>
+                </label>
+                
+                <label for="imagem" class="causa-opcao">
+                <input type="radio" value="imagem" name="causa[]" id="imagem">
+                <img src="{% static 'img/imagem.png' %}">
+                <p>Imagem</p>
+                </label>
+            
+                <label for="familia" class="causa-opcao">
+                <input type="radio" value="familia" name="causa[]" id="familia" >
+                <img src="{% static 'img/familia.png' %}">
+                <p>Família</p>
+                </label>
+            
+                <label for="estudos" class="causa-opcao">
+                <input type="radio" value="estudos" name="causa[]" id="estudos">
+                <img src="{% static 'img/escola.png' %}">
+                <p>Estudos</p>
+                </label>
+                
+                <label for="parceiro" class="causa-opcao">
+                <input type="radio" value="parceiro" name="causa[]" id="parceiro">
+                <img src="{% static 'img/coracao.png' %}">
+                <p>Parceiro / ex-parceiro</p>
+                </label>
+
+                <label for="amigos" class="causa-opcao">
+                <input type="radio" value="amigos" name="causa[]" id="amigos">
+                <img src="{% static 'img/amigos.png' %}">
+                <p>Amigos</p>
+                </label>
+
+                <label for="financas" class="causa-opcao">
+                <input type="radio" value="financas" name="causa[]" id="financas">
+                <img src="{% static 'img/financas.png' %}">
+                <p>Financas</p>
+                </label>
+            </section>
+
+            <textarea placeholder="Que tal procurar entender de onde vieram esses sentimentos?"></textarea>
+
+            <button class="btn-salvar">Salvar registro</button>
+        </form>
+    </div>
+
+    <div class="historico-lateral fechado">
+        <div class="registro-conteudo">
+            <span class="material-symbols-outlined fechar-historico">close</span>
+            <p class="data-historico"></p>
+            <div class="humor-historico">
+                <img class="emoji-historico" />
+                <span class="texto-humor"></span>
+            </div>
+
+            <p class="texto_mesenti">Me senti assim por...</p>
+            <div class="causa-historico-container">
+                <img class="causa-img-historico" />
+                <span class="causa-historico"></span>
+            </div>
+            <p class="texto-historico"></p>
+        </div>
+    </div>
+{% endblock main %}
+
+{% block scripts %}
+    <script>
+        window.DJANGO_CONFIG = {
+            staticURL: "{% static 'diario' %}",
+        };
+    </script>
+    <script src="{% static 'diario/js/diario.js' %}" defer>
+    </script>
+    
+{% endblock scripts %}

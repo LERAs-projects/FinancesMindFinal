@@ -1,5 +1,51 @@
-from django.shortcuts import render
-
+from django.shortcuts import render, redirect
+from .forms import RegistroEmocao
+from .models import Diario
+from django.utils.dateparse import parse_date
+from django.http import JsonResponse
 
 def diario_view(request):
-    return render(request, "diario/diario.html")
+    return render(request, 'diario/diario.html')
+
+def listar_registros(request):
+    registros = Diario.objects.all()
+
+    dados = []
+
+    for registro in registros:
+        dados.append({
+            'data': registro.data.strftime('%Y-%m-%d'),
+            'emocao': registro.emocao,
+            'motivos': registro.motivos,
+            'texto': registro.texto,
+        })
+
+    return JsonResponse(dados, safe=False)
+
+def registrar_emocao(request, data):
+    data = parse_date(data)
+    
+    if request.method == 'POST':
+
+        if Diario.objects.filter(data=data).exists():
+            return JsonResponse({
+                'erro': 'Já existe um registro para esta data.'
+            }, status=400)
+        
+        form = RegistroEmocao(request.POST)
+        if form.is_valid():
+            registro = form.save(commit=False)
+            registro.data = data
+            registro.save()
+
+            return JsonResponse({
+                'mensagem': 'Registro salvo com sucesso!'
+            })
+        
+        return JsonResponse({
+            'erros': form.errors
+        }, status=400)
+    else:
+        form = RegistroEmocao()
+
+    return render(request, 'diario/diario.html', {'form': form})
