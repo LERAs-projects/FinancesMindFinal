@@ -62,6 +62,10 @@ class Receita(Transacao):
         on_delete=models.CASCADE,
         related_name='receita'
     )
+    valor = models.DecimalField(
+        max_digits=12, decimal_places=2, validators=[MinValueValidator(Decimal("0.01"))],
+        default=Decimal("0.01")
+    )
 
 
 class Despesa(Transacao):
@@ -89,3 +93,7 @@ class Despesa(Transacao):
         related_name='despesa'
     )
     categoria = models.CharField(max_length=20, choices=CATEGORIA_CHOICES)
+    valor = models.DecimalField(
+        max_digits=12, decimal_places=2, validators=[MinValueValidator(Decimal("0.01")), MaxValueValidator(Decimal("5000"))],
+        default=Decimal("0.01")
+    )
