@@ -13,17 +13,23 @@
             <div class="h-section">
                 <h2>Histórico de transações</h2>
                 <div>
-                    <div class="input-content">
-                        <input type="text" placeholder="Pesquisar" name="filter-search">
-                    </div>
-                    <a onclick="filterModal(); event.stopImmediatePropagation()" id="filter">
+                    <form method="get" action="{% url 'historico' %}" class="input-content">
+                        <input type="search" placeholder="Pesquisar descrição, categoria ou tipo..."
+                               name="pesquisa" value="{{ pesquisa }}" aria-label="Pesquisar transações">
+                        <button type="submit" class="search-submit" aria-label="Pesquisar">⌕</button>
+                    </form>
+                    <!--<a onclick="filterModal(); event.stopImmediatePropagation()" id="filter">
                         <p>Filtrar</p>
                         <span class="material-symbols-outlined">filter_list</span>
-                    </a>
+                    </a>-->
                 </div>
             </div>
             <div class="historico">
-                
+                {% if pesquisa and not transacoes %}
+                    <p class="sem-resultados">Nenhuma transação encontrada para "{{ pesquisa }}".</p>
+                {% elif not transacoes %}
+                    <p class="sem-resultados">Você ainda não possui transações registradas.</p>
+                {% endif %}
                 <div class="transaction">
                     {% for data, grupo in transacoes %}
 
@@ -65,7 +71,7 @@
                 </div>
             </div>
         </div>
-        <div class="filter-up">
+        <!--<div class="filter-up">
             <div class="content-filter">
                 <span class="material-symbols-outlined close-filter">close</span>
                 <h4>Filtrar</h4>
@@ -121,11 +127,11 @@
                     <button type="submit">Filtrar</button>
                 </form>
             </div>
-        </div>
+        </div>-->
 
 {% endblock main %}
 
 {% block scripts %}
-    <script src="{% static 'usuario/js/historico.js' %}">
+    <script src="{% static 'transacoes/js/historico.js' %}">
     </script>
 {% endblock scripts %}

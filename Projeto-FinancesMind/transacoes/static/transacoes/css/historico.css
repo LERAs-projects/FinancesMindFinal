@@ -292,6 +292,31 @@ body .active {
     margin-top: 1rem;
 }
 
+.h-section .input-content {
+    display: flex;
+    align-items: center;
+}
+
+.h-section .input-content input {
+    padding-right: 3.8rem;
+}
+
+.h-section .input-content .search-submit {
+    position: absolute;
+    right: 0.8rem;
+    border: 0;
+    background: transparent;
+    color: var(--gray_color);
+    font-size: 2.2rem;
+    cursor: pointer;
+}
+
+.sem-resultados {
+    padding: 2rem 0;
+    color: var(--gray_color);
+    text-align: center;
+}
+
 
 /* --------------- media queries --------------- */
 
