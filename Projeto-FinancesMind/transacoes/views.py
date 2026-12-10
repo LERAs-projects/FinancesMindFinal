@@ -22,7 +22,7 @@ def novaDespesa(request):
             despesa.save()
 
             valor = form.cleaned_data["valor"]
-
+        
             request.user.__class__.objects.filter(
                 pk=request.user.pk
             ).update(saldo=F("saldo") - valor)
@@ -67,22 +67,50 @@ def novaReceita(request):
 
 @login_required
 def historico(request):
-    receitas = Receita.objects.filter(usuario=request.user).order_by("data")
+    pesquisa = request.GET.get("pesquisa", "").strip()
 
-    despesas = Despesa.objects.filter(usuario=request.user).order_by("data")
+    receitas = Receita.objects.filter(usuario=request.user)
+    despesas = Despesa.objects.filter(usuario=request.user)
+
+    if pesquisa:
+        from django.db.models import Q
+        from .models import CATEGORIA_CHOICES
+
+        categorias = [
+            codigo for codigo, nome in CATEGORIA_CHOICES
+            if pesquisa.casefold() in codigo.casefold()
+            or pesquisa.casefold() in nome.casefold()
+        ]
+
+        filtro_despesa = Q(descricao__icontains=pesquisa)
+        if categorias:
+            filtro_despesa |= Q(categoria__in=categorias)
+
+        if "despesa" in pesquisa.casefold():
+            filtro_despesa |= Q(pk__isnull=False)
+
+        despesas = despesas.filter(filtro_despesa)
+
+        filtro_receita = Q(descricao__icontains=pesquisa)
+        if "receita" in pesquisa.casefold():
+            filtro_receita |= Q(pk__isnull=False)
+        receitas = receitas.filter(filtro_receita)
+
+    receitas = receitas.order_by("data")
+    despesas = despesas.order_by("data")
 
     grupos = defaultdict(lambda: {"receitas": [], "despesas": []})
 
-    for r in receitas:
-        grupos[r.data]["receitas"].append(r)
+    for receita in receitas:
+        grupos[receita.data]["receitas"].append(receita)
 
-    for d in despesas:
-        grupos[d.data]["despesas"].append(d)
+    for despesa in despesas:
+        grupos[despesa.data]["despesas"].append(despesa)
 
-    transacoes = sorted(grupos.items())
+    transacoes = sorted(grupos.items(), reverse=True)
 
     return render(
         request,
         "transacoes/historico.html",
-        {"transacoes": transacoes}
+        {"transacoes": transacoes, "pesquisa": pesquisa},
     )

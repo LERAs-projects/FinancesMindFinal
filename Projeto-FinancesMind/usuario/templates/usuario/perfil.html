@@ -36,7 +36,7 @@
                     <li>Nome: {{ usuario.nome }}</li>
                     <li>Data de nascimento: {{ usuario.data_nascimento }}</li>
                     <li>Profissão: {{ usuario.profissao }}</li>
-                    <li>Renda Mensal: R$ {{ usuario.renda_mensal }}</li>
+                    <li>Renda Mensal: R$ {{ usuario.renda_mensal|default:'0.00' }}</li>
                 </ul>
             </div>
         </section>
