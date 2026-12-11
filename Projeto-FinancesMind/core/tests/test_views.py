@@ -1,36 +1,8 @@
-from datetime import date
-
 from django.test import TestCase
 from django.urls import reverse
 
-from core.models import Pin, Video
-from usuario.models import Usuario
-
-# Create your tests here.
-
-def criar_usuario(email="ana@email.com", senha="SenhaForte@123"):
-    return Usuario.objects.create_user(
-        email=email,
-        password=senha,
-        nome="Ana Maria",
-        data_nascimento=date(2005, 5, 10),
-    )
-
-
-class PinVideoModelTest(TestCase):
-    def test_str_do_pin_mostra_ate_50_caracteres(self):
-        texto_longo = "A" * 80
-        pin = Pin(texto=texto_longo, fontes="Educação financeira")
-        resultado = str(pin)
-        self.assertEqual(resultado, "A" * 50)
-
-    def test_str_do_pin_curto_mostra_texto_inteiro(self):
-        pin = Pin(texto="Poupe sempre", fontes="Dica")
-        self.assertEqual(str(pin), "Poupe sempre")
-
-    def test_str_do_video_junta_titulo_e_canal(self):
-        video = Video(titulo="Como poupar", canal="Canal X", link="https://x.com")
-        self.assertEqual(str(video), "Como poupar --- Canal X")
+from core.models import Pin
+from core.tests.utils import criar_usuario
 
 
 class CurtirPinViewTest(TestCase):
