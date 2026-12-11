@@ -33,6 +33,8 @@ class UsuarioFormCadastro(UsuarioCreationForm):
             "data_nascimento": forms.DateInput(attrs={"class": "form-control"}),
         }
 
+    def clean_email(self):
+        return self.cleaned_data["email"].lower()
 
 class SaldoForm(forms.Form):
     saldo = forms.DecimalField(
